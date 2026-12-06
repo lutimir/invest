@@ -1,0 +1,8 @@
+datum;typ;broker;nazov;pocet;suma_eur;poznamka
+# Sem dopisuj, čo nie je v exporte z Trading 212: VÝBERY, nákupy/predaje na inom brokerovi (Revolut, XTB), opravy.
+# typ:   nakup | predaj | vklad | vyber | dividenda | urok | darcek | poplatok
+# datum: 2025-03-10  alebo  10.3.2025   (ak nevieš deň, stačí 2025-03)
+# suma_eur: vždy kladné číslo, desatinná čiarka aj bodka je OK
+# Príklady (riadky začínajúce # sa ignorujú – na použitie zmaž # na začiatku):
+# 2025-03-10;vyber;Trading 212;;;200;výber na bankový účet
+# 2025-06-02;nakup;XTB;Baidu;0,5;45,20;

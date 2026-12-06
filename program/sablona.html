@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moje portfólio</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f9f9f7; --surface:#fcfcfb; --card:#ffffff; --text:#0b0b0b; --text2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10); --hover:rgba(11,11,11,.04);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --good:#0ca30c; --good-text:#006300; --warn:#fab219; --warn-bg:#fff6e0; --crit:#d03b3b; --crit-text:#b42f2f;
+  --accent:#2a78d6; --chip:#efeee9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0d0d; --surface:#1a1a19; --card:#1a1a19; --text:#f0efec; --text2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --hover:rgba(255,255,255,.05);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --good-text:#0ca30c; --warn-bg:#2a2210; --crit-text:#e66767; --accent:#3987e5; --chip:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0d0d; --surface:#1a1a19; --card:#1a1a19; --text:#f0efec; --text2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --hover:rgba(255,255,255,.05);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --good-text:#0ca30c; --warn-bg:#2a2210; --crit-text:#e66767; --accent:#3987e5; --chip:#262624;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 0 12px;flex-wrap:wrap}
+h1{font-size:24px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--text2);font-size:13px;margin-top:4px}
+h2{font-size:16px;margin:0 0 4px;font-weight:620}
+h3{font-size:14px;margin:0 0 8px;font-weight:620}
+.desc{color:var(--text2);font-size:13px;margin:0 0 12px;max-width:900px}
+button{font:inherit;color:inherit}
+.btn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover{background:var(--hover)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--border);margin-bottom:20px;scrollbar-width:thin}
+nav.tabs button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--text2);white-space:nowrap;font-weight:520}
+nav.tabs button:hover{background:var(--hover);color:var(--text)}
+nav.tabs button[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 0 0 1px var(--border)}
+nav.tabs .cnt{color:var(--muted);font-weight:400;margin-left:4px;font-size:12px}
+section.tab{display:none}
+section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:16px}
+.kpi .lab{color:var(--text2);font-size:12.5px}
+.kpi .val{font-size:22px;font-weight:620;margin-top:2px;letter-spacing:-.01em}
+.kpi .note{color:var(--muted);font-size:12px;margin-top:2px}
+.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.mt{margin-top:12px}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.banner .ico{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#0b0b0b;display:grid;place-items:center;font-weight:700;font-size:13px}
+.banner a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar input[type=search]{flex:1 1 220px;max-width:320px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font:inherit}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:13px;color:var(--text2)}
+.chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.count{color:var(--muted);font-size:12.5px;margin-left:auto}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.card .tw{border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--grid)}
+th{position:sticky;top:0;background:var(--card);font-weight:600;color:var(--text2);font-size:12.5px;cursor:pointer;user-select:none}
+th.ns{cursor:default}
+th .ar{color:var(--muted);font-size:10px;margin-left:3px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.wr{white-space:normal;min-width:180px;max-width:380px;color:var(--text2);font-size:12.5px}
+tbody tr.row.click{cursor:pointer}
+tbody tr.row:hover{background:var(--hover)}
+tr.yr td{background:var(--chip);font-weight:620}
+tr.empty td{color:var(--muted)}
+tr.detail>td{background:var(--surface);padding:12px 14px;white-space:normal}
+tfoot td{font-weight:620;border-top:1px solid var(--axis);border-bottom:0}
+.pos{color:var(--good-text)}
+.neg{color:var(--crit-text)}
+.mut{color:var(--muted)}
+.b{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.b i{width:8px;height:8px;border-radius:50%;display:inline-block;font-style:normal}
+.b.good i{background:var(--good)} .b.warn i{background:var(--warn)} .b.crit i{background:var(--crit)} .b.neu i{background:var(--axis)}
+.approx{color:var(--muted);cursor:help}
+.tag{display:inline-block;font-size:11px;color:var(--text2);background:var(--chip);border-radius:4px;padding:0 6px;margin-left:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--text2);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend i.ln{height:3px;width:14px;border-radius:2px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:160px;display:none;z-index:9}
+.tip .t{font-weight:620;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.tip .r span:first-child{display:inline-flex;align-items:center;gap:6px;color:var(--text2)}
+.tip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--grid)}
+.list li:last-child{border-bottom:0}
+.list .l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .r{color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.warns li{justify-content:flex-start;align-items:flex-start;gap:10px;padding:9px 0}
+.warns li>.b{flex:0 0 auto;margin-top:1px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.howto li{margin:5px 0}
+code{background:var(--chip);border-radius:4px;padding:1px 5px;font-size:12.5px}
+.mini{font-size:12.5px;color:var(--text2)}
+.dtl h4{margin:0 0 6px;font-size:13px}
+.dtl table{font-size:12.5px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.dtl th{position:static}
+.sec{margin-top:22px}
+.hdr-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn.prim{background:var(--accent);color:#fff;border-color:transparent;font-weight:600}
+.btn:disabled{opacity:.6;cursor:wait}
+#obnov-stav{max-width:420px;text-align:right}
+.nav-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.nav-card:hover{border-color:var(--accent)}
+.nav-card b{display:block;font-size:14px;margin-bottom:2px}
+.nav-card span{color:var(--text2);font-size:12.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filters select{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 8px;color:var(--text);font:inherit}
+.help-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cmd{font-family:ui-monospace,Consolas,monospace;background:var(--chip);border-radius:6px;padding:2px 7px;font-size:13px;white-space:nowrap}
+.copy{border:1px solid var(--border);background:var(--card);border-radius:6px;padding:1px 7px;font-size:12px;cursor:pointer;color:var(--text2);margin-left:6px}
+.rep-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.rep-card{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:inherit;text-decoration:none}
+.rep-card:hover{border-color:var(--accent)}
+.rep-card .d{color:var(--muted);font-size:12.5px}.rep-card .t{font-weight:620;margin:2px 0 4px}.rep-card .p{color:var(--text2);font-size:13.5px}
+@media (max-width:640px){ .kpi .val{font-size:19px} th,td{padding:6px 8px} }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1 id="title">Moje portfólio</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="hdr-btns">
+      <span class="mini" id="obnov-stav"></span>
+      <button class="btn prim" id="obnov" type="button" title="Stiahne najnovšie dáta z Trading 212 a prepočíta celý prehľad">⟳ Obnoviť dáta</button>
+      <button class="btn" id="theme" type="button" title="Prepnúť svetlý/tmavý režim">◐ Režim</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <section class="tab" id="t-prehlad"></section>
+  <section class="tab" id="t-kratko"></section>
+  <section class="tab" id="t-dividendy"></section>
+  <section class="tab" id="t-akcie"></section>
+  <section class="tab" id="t-nakupy"></section>
+  <section class="tab" id="t-predaje"></section>
+  <section class="tab" id="t-mesiace"></section>
+  <section class="tab" id="t-pohyby"></section>
+  <section class="tab" id="t-analyzy"></section>
+  <section class="tab" id="t-pomoc"></section>
+  <section class="tab" id="t-info"></section>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+const PANEL = /*__PANEL__*/null;   // doplní ho miestny panel (program/panel.py); pri otvorení súboru ostane null
+const META = D.meta, K = D.kpi;
+
+/* ---------- formátovanie ---------- */
+const MENA = META.mena || 'EUR';
+const fM = new Intl.NumberFormat('sk-SK',{style:'currency',currency:MENA,minimumFractionDigits:2,maximumFractionDigits:2});
+const fM0 = new Intl.NumberFormat('sk-SK',{style:'currency',currency:MENA,maximumFractionDigits:0});
+const fNum = d => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d});
+const MES = ['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'];
+const TYP = {nakup:'Nákup',predaj:'Predaj',vklad:'Vklad',vyber:'Výber',bonus:'Bonus od T212',dividenda:'Dividenda',urok:'Úrok',darcek:'Akcia zadarmo',korpakcia:'Korporátna akcia',poplatok:'Poplatok',split:'Split',ine:'Iné'};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dash = '<span class="mut">—</span>';
+const money = (x, sign) => x==null||isNaN(x) ? dash : (sign ? `<span class="${x>0.004?'pos':x<-0.004?'neg':''}">${x>0.004?'+':''}${fM.format(x)}</span>` : fM.format(x));
+const moneyOr = (x, sign) => (!x || Math.abs(x)<0.005) ? dash : money(x, sign);
+const ks = (x, odhad) => x==null ? '<span class="mut">?</span>' : (odhad?'<span class="approx" title="odhad – v zdroji chýbal počet kusov">≈ </span>':'') + fNum(x<1?6:4).format(x);
+const pct = x => x==null ? '' : `${x>0?'+':''}${fNum(1).format(x)} %`;
+function dat(iso, pres){
+  if(!iso) return dash;
+  const [y,m,d] = iso.split('-');
+  if(pres==='mesiac') return `<span class="approx" title="známy len mesiac">${m}/${y}</span>`;
+  if(pres==='rok') return `<span class="approx" title="súhrn za rok">${y}</span>`;
+  return `${+d}. ${+m}. ${y}`;
+}
+const datT = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${+d}. ${+m}. ${y}`; };
+function dur(days){
+  if(days==null) return dash;
+  if(days<60) return `${days} d`;
+  const y = Math.floor(days/365.25), m = Math.floor((days - y*365.25)/30.44);
+  return y ? `${y} r.${m? ' '+m+' m.':''}` : `${m} m.`;
+}
+const mesNazov = k => { const [y,m]=k.split('-'); return `${MES[+m-1]} ${y}`; };
+const mesKratko = k => { const [y,m]=k.split('-'); return `${m}/${y.slice(2)}`; };
+const rokNeuplny = y => String(y)===META.data_do.slice(0,4) && !META.rok_kompletny;
+const rokL = y => rokNeuplny(y) ? `${y} <span class="mut">(do ${META.data_do_txt})</span>` : `${y}`;
+function badgeRok(v){
+  if(v===true||v==='áno') return '<span class="b good"><i></i>✓ nad 1 rok</span>';
+  if(v==='čiastočne') return '<span class="b warn"><i></i>čiastočne</span>';
+  if(v==='?') return '<span class="b neu"><i></i>chýba nákup</span>';
+  return '<span class="b neu"><i></i>do 1 roka</span>';
+}
+function badgeStav(s){
+  if(s==='držím') return '<span class="b good"><i></i>držím</span>';
+  if(s==='čiastočne predané') return '<span class="b warn"><i></i>čiastočne</span>';
+  if(s==='chýba nákup') return '<span class="b crit"><i></i>chýba nákup</span>';
+  return '<span class="b neu"><i></i>predané</span>';
+}
+const today = META.dnes;
+const daysBetween = (a,b)=> Math.round((new Date(b)-new Date(a))/86400000);
+const sumBy = (arr, f) => arr.reduce((s,x)=>s+(f(x)||0),0);
+const cleanNote = s => esc(s||'');
+
+/* ---------- záložky ---------- */
+const pozor = D.upozornenia.filter(u=>u[0]==='pozor');
+const TABS = [
+  ['prehlad','Prehľad'],['akcie','Akcie', D.pozicie.filter(p=>p.stav==='držím').length],
+  ['kratko','Predané do 1 roka', D.kratkodobe.length],['dividendy','Dividendy'],['nakupy','Nákupy', D.nakupy.length],
+  ['predaje','Predaje', D.predaje.length],['mesiace','Mesiace'],['pohyby','Všetky pohyby', D.transakcie.length],
+  ['analyzy','Analýzy', (D.analyzy||[]).length || null],['pomoc','Pomoc a skilly'],['info','Info', pozor.length || null]
+];
+const tabsEl = document.getElementById('tabs');
+tabsEl.innerHTML = TABS.map(([id,l,c])=>`<button role="tab" data-t="${id}" aria-selected="false">${l}${c!=null?`<span class="cnt">${c}</span>`:''}</button>`).join('');
+const rendered = {};
+function showTab(id){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===id));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id==='t-'+id));
+  if(!rendered[id]){ RENDER[id](document.getElementById('t-'+id)); rendered[id]=true; }
+  try{ localStorage.setItem('portfolio-tab', id); history.replaceState(null,'','#'+id); }catch(e){}
+  drawCharts();
+}
+tabsEl.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) showTab(b.dataset.t); });
+document.getElementById('theme').onclick = ()=>{
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try{ localStorage.setItem('portfolio-theme', r.dataset.theme); }catch(e){}
+  drawCharts();
+};
+try{ const t = localStorage.getItem('portfolio-theme'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+
+/* ---------- tabuľka ---------- */
+function makeTable(host, cfg){
+  const st = {sk: cfg.sortKey ?? null, sd: cfg.sortDir ?? -1, open: new Set()};
+  host.innerHTML = '<div class="tw"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>';
+  const thead = host.querySelector('thead'), tbody = host.querySelector('tbody'), tfoot = host.querySelector('tfoot');
+  const cols = cfg.cols;
+  const src = () => typeof cfg.rows === 'function' ? cfg.rows() : cfg.rows;
+  function rows(){
+    let r = src().filter(x => !cfg.filter || cfg.filter(x));
+    const q = cfg.search ? cfg.search.value.trim().toLowerCase() : '';
+    if(q) r = r.filter(x => cols.map(c => c.s ? c.s(x) : (c.v ? c.v(x) : '')).join(' ').toLowerCase().includes(q));
+    if(st.sk!=null){
+      const c = cols[st.sk];
+      r = r.map((x,i)=>[x,i]).sort((a,b)=>{
+        const va=c.v(a[0]), vb=c.v(b[0]);
+        if(va==null && vb==null) return a[1]-b[1];
+        if(va==null) return 1; if(vb==null) return -1;
+        return (va<vb?-1:va>vb?1:0)*st.sd || a[1]-b[1];
+      }).map(x=>x[0]);
+    }
+    return r;
+  }
+  function render(){
+    thead.innerHTML = '<tr>'+cols.map((c,i)=>`<th class="${c.n?'n':''} ${c.v?'':'ns'}" data-i="${i}" ${c.tip?`title="${esc(c.tip)}"`:''}>${c.l}${st.sk===i?`<span class="ar">${st.sd>0?'▲':'▼'}</span>`:''}</th>`).join('')+'</tr>';
+    const r = rows();
+    if(cfg.counter) cfg.counter.textContent = `${r.length} z ${src().length}`;
+    let html = '', lastG = null;
+    const grouped = cfg.groupRow && st.sk==null;
+    r.forEach((x, idx)=>{
+      if(grouped){ const g = cfg.groupKey(x); if(g!==lastG){ html += cfg.groupRow(g, r.filter(y=>cfg.groupKey(y)===g), cols.length); lastG = g; } }
+      const id = cfg.id ? cfg.id(x) : idx;
+      html += `<tr class="row ${cfg.rowClass ? cfg.rowClass(x) : ''} ${cfg.detail?'click':''}" data-id="${esc(id)}">`+cols.map(c=>`<td class="${c.n?'n':''} ${c.w?'wr':''}">${c.f(x)}</td>`).join('')+'</tr>';
+      if(cfg.detail && st.open.has(String(id))) html += `<tr class="detail"><td colspan="${cols.length}">${cfg.detail(x)}</td></tr>`;
+    });
+    if(!r.length) html = `<tr class="empty"><td colspan="${cols.length}">${cfg.empty || 'Nič sa nenašlo.'}</td></tr>`;
+    tbody.innerHTML = html;
+    tfoot.innerHTML = cfg.foot && r.length ? cfg.foot(r) : '';
+  }
+  thead.addEventListener('click', e=>{
+    const th = e.target.closest('th'); if(!th) return;
+    const i = +th.dataset.i; if(!cols[i].v) return;
+    if(st.sk===i){ if(st.sd===-1) st.sd=1; else { st.sk=null; st.sd=-1; } } else { st.sk=i; st.sd=-1; }
+    render();
+  });
+  if(cfg.detail) tbody.addEventListener('click', e=>{
+    const tr = e.target.closest('tr.row'); if(!tr) return;
+    const id = tr.dataset.id; st.open.has(id) ? st.open.delete(id) : st.open.add(id); render();
+  });
+  if(cfg.search) cfg.search.addEventListener('input', render);
+  render();
+  return {render};
+}
+function chips(host, options, initial, onChange){
+  host.className = 'chips';
+  host.innerHTML = options.map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${v===initial}">${l}</button>`).join('');
+  host.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    host.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    onChange(b.dataset.v);
+  });
+}
+const allYears = [...new Set(D.transakcie.map(t=>t.datum.slice(0,4)))].sort().reverse();
+const yearChipsFor = ys => [['', 'Všetky roky'], ...ys.map(y=>[y, rokNeuplny(y) ? `${y}*` : y])];
+
+/* ---------- grafy ---------- */
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function niceTicks(max, n=4){
+  if(max<=0) return [0, 1];
+  const raw = max/n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1,2,2.5,5,10].map(s=>s*p).find(s=>s>=raw);
+  const t=[]; for(let v=0; v<=max+step*0.001; v+=step) t.push(+v.toFixed(10));
+  if(t[t.length-1] < max) t.push(t[t.length-1]+step);
+  return t;
+}
+const tickFmt = v => Math.abs(v)>=10000 ? fNum(0).format(v/1000)+' tis.' : fNum(Math.abs(v)<10 && v%1 ? 1 : 0).format(v);
+const tip = document.getElementById('tip');
+function showTip(e, html){
+  tip.innerHTML = html; tip.style.display='block';
+  const pad=14, w=tip.offsetWidth, h=tip.offsetHeight;
+  let x = e.pageX + pad, y = e.pageY + pad;
+  if(x + w > window.scrollX + document.documentElement.clientWidth - 8) x = e.pageX - w - pad;
+  if(y + h > window.scrollY + window.innerHeight - 8) y = e.pageY - h - pad;
+  tip.style.left = x+'px'; tip.style.top = y+'px';
+}
+const hideTip = ()=>{ tip.style.display='none'; };
+function xLabels(n, iw){ return Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw/52)))); }
+
+function columnChart(host, items, series, opt={}){
+  const W = host.clientWidth || 800, H = opt.h || 240, m = {l:56, r:8, t:10, b:26};
+  const iw = W-m.l-m.r, ih = H-m.t-m.b;
+  const max = Math.max(0.01, ...items.flatMap(x=>series.map(s=>x[s.k]||0)));
+  const ticks = niceTicks(max), top = ticks[ticks.length-1];
+  const band = iw / items.length, gap = 2;
+  const bw = Math.max(1, Math.min(24, (band*0.8 - gap*(series.length-1))/series.length));
+  const gw = bw*series.length + gap*(series.length-1);
+  const y = v => m.t + ih - (v/top)*ih;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.label||'Stĺpcový graf')}">`;
+  ticks.forEach(t=>{ svg += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?css('--axis'):css('--grid')}"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${tickFmt(t)}</text>`; });
+  const every = opt.labelEvery || xLabels(items.length, iw);
+  items.forEach((it,i)=>{
+    const x0 = m.l + i*band + (band-gw)/2;
+    series.forEach((s,j)=>{
+      const v = it[s.k]||0; if(v<=0) return;
+      const x = x0 + j*(bw+gap), yy = y(v), h = Math.max(1, m.t+ih-yy), r = Math.min(4, bw/2, h);
+      svg += `<path d="M${x},${m.t+ih} V${yy+r} Q${x},${yy} ${x+r},${yy} H${x+bw-r} Q${x+bw},${yy} ${x+bw},${yy+r} V${m.t+ih} Z" fill="${css(s.c)}"/>`;
+    });
+    if(i % every === 0) svg += `<text x="${m.l + i*band + band/2}" y="${H-8}" text-anchor="middle">${esc(opt.xl ? opt.xl(it) : it.label)}</text>`;
+  });
+  svg += `<rect class="hl" x="0" y="${m.t}" width="0" height="${ih}" fill="${css('--hover')}" style="display:none"/><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  host.innerHTML = svg;
+  const s = host.querySelector('svg'), hl = s.querySelector('.hl'), hit = s.querySelector('.hit');
+  hit.addEventListener('mousemove', e=>{
+    const r = s.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+    const i = Math.min(items.length-1, Math.max(0, Math.floor((px-m.l)/band)));
+    hl.setAttribute('x', m.l+i*band); hl.setAttribute('width', band); hl.style.display='';
+    const it = items[i];
+    showTip(e, `<div class="t">${esc(opt.tt ? opt.tt(it) : it.label)}</div>` + series.map(se=>`<div class="r"><span>${series.length>1?`<i style="background:${css(se.c)}"></i>`:''}${se.l}</span><span>${fM.format(it[se.k]||0)}</span></div>`).join(''));
+  });
+  hit.addEventListener('mouseleave', ()=>{ hl.style.display='none'; hideTip(); });
+}
+
+function lineChart(host, items, series, opt={}){
+  const W = host.clientWidth || 800, H = opt.h || 230, m = {l:56, r:12, t:12, b:26};
+  const iw = W-m.l-m.r, ih = H-m.t-m.b, n = items.length;
+  const vals = items.flatMap(x=>series.map(s=>x[s.k]||0));
+  const lo = opt.auto ? Math.max(0, Math.floor(Math.min(...vals)*0.97/100)*100) : 0;
+  const max = Math.max(lo+1, ...vals);
+  const ticks = niceTicks(max-lo).map(t=>t+lo), top = ticks[ticks.length-1];
+  const x = i => m.l + (n<2 ? iw/2 : i*iw/(n-1));
+  const y = v => m.t + ih - ((v-lo)/(top-lo))*ih;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.label||'Čiarový graf')}">`;
+  ticks.forEach(t=>{ svg += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?css('--axis'):css('--grid')}"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${tickFmt(t)}</text>`; });
+  series.forEach((s,j)=>{
+    const pts = items.map((it,i)=>`${x(i)},${y(Math.max(lo,it[s.k]||0))}`);
+    if(j===0) svg += `<path d="M${x(0)},${y(lo)} L${pts.join(' L')} L${x(n-1)},${y(lo)} Z" fill="${css(s.c)}" opacity=".10"/>`;
+    svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${css(s.c)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    svg += `<circle cx="${x(n-1)}" cy="${y(Math.max(lo,items[n-1][s.k]||0))}" r="4" fill="${css(s.c)}" stroke="${css('--card')}" stroke-width="2"/>`;
+  });
+  const every = xLabels(n, iw);
+  items.forEach((it,i)=>{ if(i%every===0) svg += `<text x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(opt.xl(it))}</text>`; });
+  svg += `<line class="cx" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="${css('--axis')}" style="display:none"/>`;
+  series.forEach((s,j)=>{ svg += `<circle class="dot d${j}" r="5" fill="${css(s.c)}" stroke="${css('--card')}" stroke-width="2" style="display:none"/>`; });
+  svg += `<rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  host.innerHTML = svg;
+  const s = host.querySelector('svg'), cx = s.querySelector('.cx'), hit = s.querySelector('.hit');
+  hit.addEventListener('mousemove', e=>{
+    const r = s.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+    const i = Math.min(n-1, Math.max(0, Math.round((px-m.l)/(iw/Math.max(1,n-1)))));
+    cx.setAttribute('x1', x(i)); cx.setAttribute('x2', x(i)); cx.style.display='';
+    series.forEach((se,j)=>{ const d = s.querySelector('.d'+j); d.setAttribute('cx', x(i)); d.setAttribute('cy', y(Math.max(lo,items[i][se.k]||0))); d.style.display=''; });
+    showTip(e, `<div class="t">${esc(opt.tt(items[i]))}</div>` + series.map(se=>`<div class="r"><span><i style="background:${css(se.c)}"></i>${se.l}</span><span>${fM.format(items[i][se.k]||0)}</span></div>`).join(''));
+  });
+  hit.addEventListener('mouseleave', ()=>{ cx.style.display='none'; s.querySelectorAll('.dot').forEach(d=>d.style.display='none'); hideTip(); });
+}
+
+function hbarChart(host, items){
+  const W = host.clientWidth || 600, rowH = 26, m = {l: Math.min(210, W*0.4), r: 84, t:2, b:2};
+  const H = m.t + m.b + items.length*rowH, iw = Math.max(20, W - m.l - m.r);
+  const max = Math.max(0.01, ...items.map(i=>i.v));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Pruhový graf">`;
+  items.forEach((it,i)=>{
+    const yy = m.t + i*rowH + 5, h = 16, w = Math.max(1, Math.max(0,it.v)/max*iw), r = Math.min(4, w/2);
+    svg += `<text x="${m.l-8}" y="${yy+h/2+4}" text-anchor="end" style="fill:${css('--text2')};font-size:12px">${esc(it.l.length>30?it.l.slice(0,29)+'…':it.l)}</text>`;
+    svg += `<path d="M${m.l},${yy} H${m.l+w-r} Q${m.l+w},${yy} ${m.l+w},${yy+r} V${yy+h-r} Q${m.l+w},${yy+h} ${m.l+w-r},${yy+h} H${m.l} Z" fill="${css('--s1')}"><title>${esc(it.l)}: ${fM.format(it.v)}</title></path>`;
+    svg += `<text x="${m.l+w+6}" y="${yy+h/2+4}" style="fill:${css('--text2')}">${fM.format(it.v)}</text>`;
+  });
+  host.innerHTML = svg + '</svg>';
+}
+const hooks = [];
+function drawCharts(){ hooks.forEach(h=>h()); }
+let rz; window.addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(drawCharts, 120); });
+
+/* ---------- spoločné ---------- */
+const RENDER = {};
+const nazov = (p) => `${esc(p.nazov)}${p.broker && p.broker!=='Trading 212'?`<span class="tag">${esc(p.broker)}</span>`:''}${p.kategoria && p.kategoria!=='akcia'?`<span class="tag">${esc(p.kategoria)}</span>`:''}`;
+function txMini(list){
+  if(!list.length) return '<span class="mut">Žiadne pohyby.</span>';
+  return `<div class="dtl"><div class="tw"><table><thead><tr><th>Dátum</th><th>Typ</th><th>Akcia</th><th class="n">Kusov</th><th class="n">Suma</th><th>Poznámka</th></tr></thead><tbody>`+
+    list.map(x=>`<tr><td>${dat(x.datum,x.presnost)} <span class="mut">${esc(x.cas)}</span></td><td>${TYP[x.typ]||esc(x.typ)}${x.podtyp==='lending'?' (požičiavanie)':''}${x.typ==='split'?` (${x.podtyp==='open'?'nové':'staré'})`:''}</td><td>${esc(x.nazov||'—')}</td><td class="n">${x.pocet!=null?ks(x.pocet):''}</td><td class="n">${money(x.suma)}</td><td class="wr">${cleanNote(x.poznamka)}</td></tr>`).join('')+'</tbody></table></div></div>';
+}
+const titleTxt = META.meno ? `Portfólio – ${META.meno}` : 'Moje portfólio';
+document.getElementById('title').textContent = titleTxt; document.title = titleTxt;
+const ST = K.stav;
+const stavCas = ST && ST.cas ? (()=>{ const d = new Date(ST.cas); return `${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; })() : '';
+document.getElementById('sub').innerHTML = `Dáta od ${datT(K.od)} do <b>${datT(META.data_do)}</b> · aktualizované ${esc(META.vygenerovane)}${ST?` · ceny z T212: ${esc(stavCas)}`:''} · ${D.transakcie.length} pohybov`;
+const nerPct = p => p.nerealizovany_pct==null ? '' : ` <span class="${p.nerealizovany_pct>=0?'pos':'neg'} mini">${pct(p.nerealizovany_pct)}</span>`;
+
+/* ================= PREHĽAD ================= */
+RENDER.prehlad = el => {
+  const otv = D.pozicie.filter(p=>p.stav==='držím');
+  const H = D.historia || [];
+  const posl = H.length>1 ? H[H.length-2] : null, akt = H.length ? H[H.length-1] : null;
+  const zmena = (posl && akt && posl.hodnota!=null && akt.hodnota!=null) ? akt.hodnota - posl.hodnota : null;
+  el.innerHTML = `
+    ${pozor.length ? `<div class="banner"><div class="ico">!</div><div><b>Pozor na dáta (${pozor.length}).</b> ${esc(pozor[0][1])} <a data-go="info">Detail →</a></div></div>` : ''}
+    <div class="grid kpis">
+      ${ST && ST.hodnota!=null ? `<div class="card kpi"><div class="lab">Hodnota portfólia teraz</div><div class="val">${fM.format(ST.hodnota)}</div><div class="note">${zmena!=null?`od ${datT(posl.datum)}: ${money(zmena,true)} (${pct(zmena/posl.hodnota*100)}) · `:''}hotovosť ${fM.format(ST.hotovost)}</div></div>
+      <div class="card kpi"><div class="lab">Nerealizovaný zisk</div><div class="val ${K.nerealizovany>=0?'pos':'neg'}">${K.nerealizovany>=0?'+':''}${fM.format(K.nerealizovany)}</div><div class="note">${K.investovane>0?pct(K.nerealizovany/K.investovane*100):''} oproti nákupnej hodnote ${fM0.format(K.investovane)} (FIFO)</div></div>` : `<div class="card kpi"><div class="lab">Držím akcií</div><div class="val">${K.otvorene}</div><div class="note">nákupná hodnota ${fM0.format(K.investovane)}</div></div>`}
+      <div class="card kpi"><div class="lab">Vložené (čisté vklady)</div><div class="val">${fM.format(K.vklady-K.vybery)}</div><div class="note">vklady ${fM0.format(K.vklady)} · výbery ${fM0.format(K.vybery)} · bonusy ${fM0.format(K.bonusy)}</div></div>
+      <div class="card kpi"><div class="lab">Zisk z predajov</div><div class="val ${K.zisk>=0?'pos':'neg'}">${K.zisk>=0?'+':''}${fM.format(K.zisk)}</div><div class="note">z toho držané do 1 roka ${money(K.zisk_do,true)}</div></div>
+      <div class="card kpi"><div class="lab">Dividendy (čisté)</div><div class="val">${fM.format(K.dividendy)}</div><div class="note">zrazená daň ${fM.format(K.dan_div)} · úroky ${fM.format(K.uroky)}</div></div>
+      <div class="card kpi"><div class="lab">Akcie</div><div class="val">${K.otvorene}</div><div class="note">${K.n_nakupov} nákupov · ${K.n_predajov} predajov celkovo</div></div>
+    </div>
+    <div class="nav-cards">
+      <button class="nav-card" data-go="akcie"><b>Akcie →</b><span>čo držíš, hodnota, zisk, filter podľa témy</span></button>
+      <button class="nav-card" data-go="kratko"><b>Predané do 1 roka →</b><span>krátkodobé predaje po rokoch (dane)</span></button>
+      <button class="nav-card" data-go="dividendy"><b>Dividendy →</b><span>koľko si zarobil na dividendách za rok</span></button>
+      <button class="nav-card" data-go="analyzy"><b>Analýzy →</b><span>čo kúpiť, padlí anjeli, rakety</span></button>
+      <button class="nav-card" data-go="pomoc"><b>Pomoc a skilly →</b><span>čo je kde, príkazy pre Claude, agenti</span></button>
+    </div>
+    ${H.length>1 ? `<div class="card"><h2>Vývoj hodnoty portfólia</h2><p class="desc">Z každej aktualizácie (1 bod za deň). Čím častejšie aktualizuješ, tým presnejší graf.</p>
+      <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Hodnota</span><span><i class="ln" style="background:var(--s3)"></i>Nákupná hodnota (FIFO)</span></div><div class="chart" id="ch-hist"></div></div>` : ''}
+    <div class="grid two ${H.length>1?'mt':''}">
+      <div class="card">
+        <h2>Rozloženie podľa tém</h2>
+        <p class="desc">${ST?'Aktuálna hodnota':'Nákupná hodnota'} držaných akcií podľa tém (vlastné zaradenie v <code>program/temy.csv</code>). Kliknutím na tému ju vyfiltruješ v záložke Akcie.</p>
+        <div class="chart" id="ch-temy"></div>
+        <div class="chips" id="temy-chips" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h2>Najväčšie zisky a straty</h2>
+        <p class="desc">Nerealizovaný zisk/strata držaných akcií (hodnota teraz − nákupná hodnota FIFO).</p>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div><h3 class="pos">Zisky</h3><ul class="list" id="vitazi"></ul></div>
+          <div><h3 class="neg">Straty</h3><ul class="list" id="porazeni"></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="card mt">
+      <h2>Najväčšie držané akcie</h2>
+      <p class="desc">${ST?'Podľa aktuálnej hodnoty (ceny z T212).':'Podľa nákupnej hodnoty.'} Celý zoznam s filtrami je v záložke Akcie.</p>
+      <div id="top"></div>
+    </div>
+    <div class="card mt">
+      <h2>Po rokoch</h2>
+      <p class="desc">Hlavný ročný prehľad. Zisk z predajov je metódou FIFO (najskôr sa predávajú najstaršie kúpené kusy) a delí sa podľa toho, či boli predané kusy držané do 1 roka alebo dlhšie.</p>
+      <div id="roky"></div>
+    </div>
+    <div class="card mt">
+      <h2>Peniaze po mesiacoch</h2>
+      <p class="desc">Koľko si každý mesiac vložil, nakúpil a predal. Presné čísla sú v záložke Mesiace.</p>
+      <div class="legend"><span><i style="background:var(--s3)"></i>Vklady</span><span><i style="background:var(--s1)"></i>Nákupy</span><span><i style="background:var(--s2)"></i>Predaje</span></div>
+      <div class="chart" id="ch-flows"></div>
+    </div>
+    <div class="grid two mt">
+      <div class="card">
+        <h2>Vložené vs. v akciách</h2>
+        <p class="desc">Čisté vklady od začiatku a nákupná hodnota akcií, ktoré v danom mesiaci držíš.</p>
+        <div class="legend"><span><i class="ln" style="background:var(--s3)"></i>Čisté vklady</span><span><i class="ln" style="background:var(--s1)"></i>Nákupná hodnota držaných akcií</span></div>
+        <div class="chart" id="ch-cum"></div>
+      </div>
+      <div class="card">
+        <h2>Čoskoro prekročia 1 rok</h2>
+        <p class="desc">Nákupy, ktoré držíš a do 1 roka držby im chýba najmenej.</p>
+        <ul class="list" id="soon"></ul>
+      </div>
+    </div>`;
+  el.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>showTab(b.dataset.go)));
+  const temy = (D.temy||[]).filter(t=>(t.hodnota||t.naklad)>0);
+  const spoluT = sumBy(temy, t=>t.hodnota||t.naklad) || 1;
+  el.querySelector('#temy-chips').innerHTML = temy.map(t=>`<button type="button" data-tema="${esc(t.tema)}">${esc(t.tema)} · ${fNum(0).format((t.hodnota||t.naklad)/spoluT*100)} %</button>`).join('');
+  el.querySelector('#temy-chips').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    AKCIE_FILTER.tema = b.dataset.tema; AKCIE_FILTER.stav = 'držím';
+    rendered.akcie = false; document.getElementById('t-akcie').innerHTML = ''; showTab('akcie');
+  });
+  const sNer = otv.filter(p=>p.nerealizovany!=null).sort((a,b)=>b.nerealizovany-a.nerealizovany);
+  const li = p=>`<li><span class="l">${esc(p.nazov)}</span><span class="r">${money(p.nerealizovany,true)}${nerPct(p)}</span></li>`;
+  el.querySelector('#vitazi').innerHTML = sNer.filter(p=>p.nerealizovany>0).slice(0,7).map(li).join('') || '<li class="mut">—</li>';
+  el.querySelector('#porazeni').innerHTML = sNer.filter(p=>p.nerealizovany<0).reverse().slice(0,7).map(li).join('') || '<li class="mut">—</li>';
+  const R = D.roky.slice().reverse();
+  makeTable(el.querySelector('#roky'), { rows: R, cols: [
+    {l:'Rok', f:r=>`<b>${rokL(r.rok)}</b>`, v:r=>r.rok},
+    {l:'Vklady', n:1, f:r=>moneyOr(r.vklady), v:r=>r.vklady},
+    {l:'Výbery', n:1, f:r=>moneyOr(r.vybery), v:r=>r.vybery},
+    {l:'Nakúpené', n:1, f:r=>moneyOr(r.nakupy), v:r=>r.nakupy},
+    {l:'Predané', n:1, f:r=>moneyOr(r.predaje), v:r=>r.predaje},
+    {l:'Zisk z predajov', n:1, f:r=>r.n_predajov?money(r.zisk,true):dash, v:r=>r.zisk},
+    {l:'z toho do 1 roka', n:1, tip:'kusy držané najviac 1 rok', f:r=>r.n_do?money(r.zisk_do,true):dash, v:r=>r.zisk_do},
+    {l:'z toho nad 1 rok', n:1, f:r=>r.n_nad?money(r.zisk_nad,true):dash, v:r=>r.zisk_nad},
+    {l:'Dividendy', n:1, f:r=>moneyOr(r.dividendy), v:r=>r.dividendy},
+    {l:'Úroky', n:1, tip:'úroky z požičiavania akcií', f:r=>moneyOr(r.uroky), v:r=>r.uroky},
+  ], foot: r => `<tr><td>Spolu</td><td class="n">${money(sumBy(r,x=>x.vklady))}</td><td class="n">${money(sumBy(r,x=>x.vybery))}</td><td class="n">${money(sumBy(r,x=>x.nakupy))}</td><td class="n">${money(sumBy(r,x=>x.predaje))}</td><td class="n">${money(sumBy(r,x=>x.zisk),true)}</td><td class="n">${money(sumBy(r,x=>x.zisk_do),true)}</td><td class="n">${money(sumBy(r,x=>x.zisk_nad),true)}</td><td class="n">${money(sumBy(r,x=>x.dividendy))}</td><td class="n">${money(sumBy(r,x=>x.uroky))}</td></tr>`});
+  const sg = {};
+  D.nakupy.filter(n=>n.stav!=='predané' && !n.nad_rok).forEach(n=>{ const k=n.nazov+'|'+n.rok_od; (sg[k] ||= {...n, cnt:0, sum:0}); sg[k].cnt++; sg[k].sum += n.zostava_naklad||0; });
+  const soon = Object.values(sg).sort((a,b)=>a.rok_od.localeCompare(b.rok_od)).slice(0,10);
+  el.querySelector('#soon').innerHTML = soon.length ? soon.map(n=>`<li><span class="l">${esc(n.nazov)} <span class="mut">· ${dat(n.datum,n.presnost)}${n.cnt>1?` (${n.cnt}×)`:''} · ${fM0.format(n.sum)}</span></span><span class="r">${datT(n.rok_od)} · o ${daysBetween(today,n.rok_od)} d</span></li>`).join('')
+    : '<li class="mut">Všetko, čo držíš, je už nad 1 rok.</li>';
+  makeTable(el.querySelector('#top'), { rows: otv.slice().sort((a,b)=>((b.hodnota??b.zostava_naklad)-(a.hodnota??a.zostava_naklad))).slice(0,12), cols: [
+    {l:'Akcia', f:p=>nazov(p), v:p=>p.nazov},
+    {l:'Téma', f:p=>`<span class="mini">${esc(p.tema||'')}</span>`, v:p=>p.tema},
+    ...(ST ? [{l:'Váha', n:1, f:p=>p.vaha!=null?fNum(1).format(p.vaha*100)+' %':'', v:p=>p.vaha}] : []),
+    {l:'Nákupná hodnota', n:1, f:p=>money(p.zostava_naklad), v:p=>p.zostava_naklad},
+    ...(ST ? [{l:'Hodnota teraz', n:1, f:p=>money(p.hodnota), v:p=>p.hodnota}, {l:'Zisk', n:1, f:p=>p.nerealizovany!=null?money(p.nerealizovany,true)+nerPct(p):dash, v:p=>p.nerealizovany}] : []),
+    {l:'Ako dlho', n:1, f:p=>dur(p.dni), v:p=>p.dni},
+    {l:'Nad 1 rok', f:p=>p.podiel_nad_rok==null?'':(p.podiel_nad_rok>0.999?badgeRok(true):p.podiel_nad_rok<0.001?badgeRok(false):`<span class="b warn"><i></i>${Math.round(p.podiel_nad_rok*100)} % hodnoty</span>`), v:p=>p.podiel_nad_rok},
+  ]});
+  hooks.push(()=>{
+    if(!el.classList.contains('on')) return;
+    if(H.length>1) lineChart(el.querySelector('#ch-hist'), H, [{k:'hodnota',l:'Hodnota',c:'--s1'},{k:'naklad',l:'Nákupná hodnota',c:'--s3'}], {h:200, auto:true, xl:h=>datT(h.datum).slice(0,-5), tt:h=>datT(h.datum), label:'Vývoj hodnoty portfólia'});
+    hbarChart(el.querySelector('#ch-temy'), temy.map(t=>({l:`${t.tema} · ${fNum(0).format((t.hodnota||t.naklad)/spoluT*100)} %`, v:t.hodnota||t.naklad})));
+    columnChart(el.querySelector('#ch-flows'), D.mesiace, [{k:'vklady',l:'Vklady',c:'--s3'},{k:'nakupy',l:'Nákupy',c:'--s1'},{k:'predaje',l:'Predaje',c:'--s2'}], {xl:m=>mesKratko(m.mesiac), tt:m=>mesNazov(m.mesiac), label:'Vklady, nákupy a predaje po mesiacoch'});
+    lineChart(el.querySelector('#ch-cum'), D.mesiace, [{k:'kum_vklady',l:'Čisté vklady',c:'--s3'},{k:'drzane_naklad',l:'Nákupná hodnota držaných',c:'--s1'}], {xl:m=>mesKratko(m.mesiac), tt:m=>mesNazov(m.mesiac), label:'Čisté vklady a nákupná hodnota držaných akcií'});
+  });
+};
+
+/* ================= PREDANÉ DO 1 ROKA ================= */
+RENDER.kratko = el => {
+  const KR = D.kratkodobe;
+  const years = [...new Set(KR.map(k=>k.datum.slice(0,4)))].sort().reverse();
+  el.innerHTML = `<h2>Akcie predané skôr ako po 1 roku</h2>
+    <p class="desc">Predaje kusov, ktoré si držal <b>najviac 1 rok</b> (párovanie FIFO – pri predaji idú preč najstaršie kúpené kusy). Ak jeden predaj obsahoval staré aj nové kusy, rátajú sa tu len tie nové. Orientačný prehľad, nie daňové poradenstvo.</p>
+    <div class="card"><h3>Súhrn po rokoch</h3><div id="k-y"></div></div>
+    <div class="toolbar sec"><input type="search" placeholder="Hľadať akciu…" id="k-s"><div id="k-c"></div><span class="count" id="k-n"></span></div>
+    <h3>Podľa akcií</h3><div id="k-a"></div>
+    <h3 class="sec">Jednotlivé predaje</h3><div id="k-t"></div>`;
+  const R = D.roky.filter(r=>r.n_do || r.n_nad || r.n_nezaradene).slice().reverse();
+  makeTable(el.querySelector('#k-y'), { rows: R, empty:'Žiadne predaje.', cols: [
+    {l:'Rok', f:r=>`<b>${rokL(r.rok)}</b>`, v:r=>r.rok},
+    {l:'Predajov do 1 roka', n:1, f:r=>r.n_do||dash, v:r=>r.n_do},
+    {l:'Tržba', n:1, f:r=>moneyOr(r.trzba_do), v:r=>r.trzba_do},
+    {l:'Nákupná cena', n:1, f:r=>moneyOr(r.naklad_do), v:r=>r.naklad_do},
+    {l:'Zisky', n:1, f:r=>moneyOr(r.zisky_do,true), v:r=>r.zisky_do},
+    {l:'Straty', n:1, f:r=>moneyOr(r.straty_do,true), v:r=>r.straty_do},
+    {l:'Výsledok do 1 roka', n:1, f:r=>r.n_do?`<b>${money(r.zisk_do,true)}</b>`:dash, v:r=>r.zisk_do},
+    {l:'Pre porovnanie: nad 1 rok', n:1, f:r=>r.n_nad?money(r.zisk_nad,true):dash, v:r=>r.zisk_nad},
+    {l:'Neúplné', n:1, tip:'predaje bez nákupu v dátach – nedajú sa zaradiť', f:r=>r.n_nezaradene?`<span class="b warn"><i></i>${r.n_nezaradene}</span>`:'<span class="mut">0</span>', v:r=>r.n_nezaradene},
+  ]});
+  let yr = '';
+  const search = el.querySelector('#k-s');
+  const agg = () => {
+    const m = {};
+    KR.filter(k=>!yr || k.datum.startsWith(yr)).forEach(k=>{
+      const a = m[k.ik] ||= {nazov:k.nazov, kategoria:k.kategoria, n:0, ks:0, trzba:0, naklad:0, zisk:0, dmax:0, roky:new Set()};
+      a.n++; a.ks += k.ks_do||0; a.trzba += k.trzba_do; a.naklad += k.naklad_do; a.zisk += k.zisk_do;
+      a.dmax = Math.max(a.dmax, k.dni_do_max||0); a.roky.add(k.datum.slice(0,4));
+    });
+    return Object.values(m);
+  };
+  const ta = makeTable(el.querySelector('#k-a'), { rows: agg, search, sortKey: 6, sortDir: -1, cols: [
+    {l:'Akcia', f:a=>nazov(a), v:a=>a.nazov.toLowerCase(), s:a=>a.nazov},
+    {l:'Roky', f:a=>[...a.roky].sort().join(', '), v:a=>[...a.roky].sort().join()},
+    {l:'Predajov', n:1, f:a=>a.n, v:a=>a.n},
+    {l:'Kusov', n:1, f:a=>ks(a.ks), v:a=>a.ks},
+    {l:'Tržba', n:1, f:a=>money(a.trzba), v:a=>a.trzba},
+    {l:'Nákupná cena', n:1, f:a=>money(a.naklad), v:a=>a.naklad},
+    {l:'Zisk / strata', n:1, f:a=>money(a.zisk,true), v:a=>a.zisk},
+    {l:'Najdlhšie držané', n:1, f:a=>dur(a.dmax), v:a=>a.dmax},
+  ], foot: r => `<tr><td colspan="4">Spolu (${r.length} akcií)</td><td class="n">${money(sumBy(r,a=>a.trzba))}</td><td class="n">${money(sumBy(r,a=>a.naklad))}</td><td class="n">${money(sumBy(r,a=>a.zisk),true)}</td><td></td></tr>`});
+  const tt = makeTable(el.querySelector('#k-t'), { rows: KR.slice().reverse(), search, counter: el.querySelector('#k-n'),
+    filter: k => !yr || k.datum.startsWith(yr),
+    groupKey: k=>k.datum.slice(0,4),
+    groupRow: (g, rows) => `<tr class="yr"><td colspan="3">${rokL(g)} · ${rows.length} predajov</td><td class="n">${money(sumBy(rows,k=>k.trzba_do))}</td><td class="n">${money(sumBy(rows,k=>k.naklad_do))}</td><td class="n">${money(sumBy(rows,k=>k.zisk_do),true)}</td><td colspan="2"></td></tr>`,
+    cols: [
+      {l:'Predané', f:k=>dat(k.datum), v:k=>k.datum},
+      {l:'Akcia', f:k=>nazov(k), v:k=>k.nazov.toLowerCase(), s:k=>k.nazov},
+      {l:'Kusov', n:1, f:k=>ks(k.ks_do), v:k=>k.ks_do},
+      {l:'Tržba', n:1, f:k=>money(k.trzba_do), v:k=>k.trzba_do},
+      {l:'Nákupná cena', n:1, f:k=>money(k.naklad_do), v:k=>k.naklad_do},
+      {l:'Zisk / strata', n:1, f:k=>money(k.zisk_do,true), v:k=>k.zisk_do},
+      {l:'Kúpené', f:k=>dat(k.od_do), v:k=>k.od_do},
+      {l:'Držané', n:1, f:k=>k.dni_do_min===k.dni_do_max?dur(k.dni_do_max):`${dur(k.dni_do_min)} – ${dur(k.dni_do_max)}`, v:k=>k.dni_do_max},
+    ]});
+  chips(el.querySelector('#k-c'), yearChipsFor(years), '', v=>{ yr=v; ta.render(); tt.render(); });
+};
+
+/* ================= DIVIDENDY ================= */
+RENDER.dividendy = el => {
+  const DV = D.dividendy_akcie;
+  const years = [...new Set(DV.flatMap(x=>Object.keys(x.roky)))].sort();
+  el.innerHTML = `<h2>Dividendy</h2>
+    <p class="desc">Čisté dividendy = čo naozaj prišlo na účet (po zrazenej dani). Hrubé = pred zdanením. Úroky z požičiavania akcií sú zvlášť.</p>
+    <div class="card"><h3>Po rokoch</h3><div id="d-y"></div></div>
+    <div class="grid two mt">
+      <div class="card"><h3>Dividendy po mesiacoch</h3><div class="chart" id="d-ch"></div></div>
+      <div class="card"><h3>Najviac zarobené (spolu)</h3><div class="chart" id="d-top"></div></div>
+    </div>
+    <h3 class="sec">Podľa akcií a rokov</h3>
+    <div class="toolbar"><input type="search" placeholder="Hľadať akciu…" id="d-s"><span class="count" id="d-c"></span></div>
+    <div id="d-m"></div>
+    <h3 class="sec">Všetky výplaty</h3>
+    <div class="toolbar"><input type="search" placeholder="Hľadať…" id="d-s2"><div id="d-yc"></div><span class="count" id="d-c2"></span></div>
+    <div id="d-l"></div>`;
+  const R = D.roky.filter(r=>r.dividendy||r.uroky).slice().reverse();
+  makeTable(el.querySelector('#d-y'), { rows: R, cols: [
+    {l:'Rok', f:r=>`<b>${rokL(r.rok)}</b>`, v:r=>r.rok},
+    {l:'Dividendy čisté', n:1, f:r=>`<b>${money(r.dividendy)}</b>`, v:r=>r.dividendy},
+    {l:'Zrazená daň', n:1, f:r=>moneyOr(r.dan_div), v:r=>r.dan_div},
+    {l:'Hrubé dividendy', n:1, f:r=>money(r.dividendy + r.dan_div), v:r=>r.dividendy + r.dan_div},
+    {l:'Výplat', n:1, f:r=>r.n_div, v:r=>r.n_div},
+    {l:'Úroky z požičiavania', n:1, f:r=>moneyOr(r.uroky), v:r=>r.uroky},
+    {l:'Dividendy + úroky', n:1, f:r=>money(r.dividendy + r.uroky), v:r=>r.dividendy + r.uroky},
+  ], foot: r=>`<tr><td>Spolu</td><td class="n">${money(sumBy(r,x=>x.dividendy))}</td><td class="n">${money(sumBy(r,x=>x.dan_div))}</td><td class="n">${money(sumBy(r,x=>x.dividendy+x.dan_div))}</td><td class="n">${sumBy(r,x=>x.n_div)}</td><td class="n">${money(sumBy(r,x=>x.uroky))}</td><td class="n">${money(sumBy(r,x=>x.dividendy+x.uroky))}</td></tr>`});
+  const mesDiv = D.mesiace.filter(m=>m.mesiac >= (D.mesiace.find(x=>x.dividendy)||{mesiac:'9999'}).mesiac);
+  const draw = ()=>{
+    if(!el.classList.contains('on')) return;
+    columnChart(el.querySelector('#d-ch'), mesDiv, [{k:'dividendy',l:'Dividendy',c:'--s1'}], {h:200, xl:m=>mesKratko(m.mesiac), tt:m=>mesNazov(m.mesiac), label:'Dividendy po mesiacoch'});
+    hbarChart(el.querySelector('#d-top'), DV.filter(x=>x.ik).slice(0,12).map(x=>({l:x.nazov, v:x.spolu})));
+  };
+  hooks.push(draw);
+  makeTable(el.querySelector('#d-m'), { rows: DV, search: el.querySelector('#d-s'), counter: el.querySelector('#d-c'), cols: [
+    {l:'Akcia', f:x=>esc(x.nazov), v:x=>x.nazov.toLowerCase(), s:x=>x.nazov},
+    ...years.map(y=>({l:rokNeuplny(y)?`${y}*`:y, n:1, f:x=>moneyOr(x.roky[y]), v:x=>x.roky[y]||0})),
+    {l:'Spolu', n:1, f:x=>`<b>${money(x.spolu)}</b>`, v:x=>x.spolu},
+    {l:'Zrazená daň', n:1, f:x=>moneyOr(x.dan), v:x=>x.dan},
+    {l:'Výplat', n:1, f:x=>x.n, v:x=>x.n},
+  ], foot: r=>`<tr><td>Spolu (${r.length})</td>${years.map(y=>`<td class="n">${money(sumBy(r,x=>x.roky[y]))}</td>`).join('')}<td class="n">${money(sumBy(r,x=>x.spolu))}</td><td class="n">${money(sumBy(r,x=>x.dan))}</td><td class="n">${sumBy(r,x=>x.n)}</td></tr>`});
+  let yr = '';
+  const t = makeTable(el.querySelector('#d-l'), { rows: D.transakcie.filter(x=>x.typ==='dividenda').reverse(), search: el.querySelector('#d-s2'), counter: el.querySelector('#d-c2'),
+    filter: x => !yr || x.datum.startsWith(yr), cols: [
+      {l:'Dátum', f:x=>dat(x.datum,x.presnost), v:x=>x.datum}, {l:'Akcia', f:x=>esc(x.nazov||'Úprava dane'), v:x=>x.nazov, s:x=>x.nazov},
+      {l:'Kusov', n:1, f:x=>x.pocet!=null?ks(x.pocet):'', v:x=>x.pocet},
+      {l:'Čistá suma', n:1, f:x=>money(x.suma), v:x=>x.suma}, {l:'Zrazená daň', n:1, f:x=>moneyOr(x.dan), v:x=>x.dan},
+      {l:'Poznámka', w:1, f:x=>cleanNote(x.poznamka)}],
+    foot: r=>`<tr><td colspan="3">Spolu (${r.length})</td><td class="n">${money(sumBy(r,x=>x.suma))}</td><td class="n">${money(sumBy(r,x=>x.dan))}</td><td></td></tr>`});
+  chips(el.querySelector('#d-yc'), yearChipsFor(years.slice().reverse()), '', v=>{ yr=v; t.render(); });
+};
+
+/* ================= AKCIE ================= */
+const AKCIE_FILTER = {stav:'držím', tema:'', zisk:'', rok:''};
+RENDER.akcie = el => {
+  const temyVsetky = [...new Set(D.pozicie.map(p=>p.tema||'Ostatné'))].sort((a,b)=>a.localeCompare(b,'sk'));
+  el.innerHTML = `<h2>Akcie</h2><p class="desc">Každá akcia na jednom riadku: koľko kusov držíš, za koľko, aká je hodnota teraz, koľko si zarobil predajmi a dividendami. Kliknutím na riadok rozbalíš všetky jej pohyby a kusy, ktoré držíš. Kliknutím na hlavičku stĺpca triediš.</p>
+    <div class="toolbar"><input type="search" placeholder="Hľadať akciu alebo ISIN…" id="p-s"><div id="p-f"></div><span class="count" id="p-c"></span></div>
+    <div class="filters">
+      <label class="mini">Téma <select id="p-tema"><option value="">všetky témy</option>${temyVsetky.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label>
+      <label class="mini">Výsledok <select id="p-zisk"><option value="">všetko</option><option value="zisk">v zisku</option><option value="strata">v strate</option><option value="strata10">strata viac ako 10 %</option></select></label>
+      <label class="mini">Držba <select id="p-rok"><option value="">všetko</option><option value="nad">celé nad 1 rok</option><option value="do">časť do 1 roka</option><option value="skoro">prekročí 1 rok do 60 dní</option></select></label>
+      <button class="btn" id="p-reset" type="button">Zrušiť filtre</button>
+      <span class="mini" id="p-sum"></span>
+    </div>
+    <div id="p-t"></div>`;
+  const F = AKCIE_FILTER;
+  const vyhovuje = p => {
+    if(F.stav==='držím' && p.stav!=='držím') return false;
+    if(F.stav==='predané' && p.stav==='držím') return false;
+    if(F.tema && (p.tema||'Ostatné')!==F.tema) return false;
+    if(F.zisk==='zisk' && !(p.nerealizovany>0)) return false;
+    if(F.zisk==='strata' && !(p.nerealizovany<0)) return false;
+    if(F.zisk==='strata10' && !(p.nerealizovany_pct!=null && p.nerealizovany_pct<-10)) return false;
+    if(F.rok==='nad' && !(p.podiel_nad_rok>0.999)) return false;
+    if(F.rok==='do' && !(p.podiel_nad_rok!=null && p.podiel_nad_rok<0.999)) return false;
+    if(F.rok==='skoro' && !(p.najblizsi_rok && daysBetween(today,p.najblizsi_rok)<=60)) return false;
+    return true;
+  };
+  const sumar = r => {
+    const h = sumBy(r,p=>p.hodnota), n = sumBy(r,p=>p.stav==='držím'?p.zostava_naklad:0);
+    el.querySelector('#p-sum').innerHTML = ST ? `vybrané: hodnota <b>${fM.format(h)}</b> · nákupná ${fM0.format(n)} · zisk ${money(h-n,true)}` : '';
+  };
+  const t = makeTable(el.querySelector('#p-t'), {
+    rows: D.pozicie, search: el.querySelector('#p-s'), counter: el.querySelector('#p-c'), id: p=>p.broker+'|'+p.ik,
+    filter: vyhovuje,
+    cols: [
+      {l:'Akcia', f:p=>`<b>${nazov(p)}</b>${p.split?'<span class="tag" title="akcia mala split – kusy sú prepočítané">split</span>':''}${p.chyba_nakup?' <span class="approx" title="v dátach chýba (časť) nákupov">⚠</span>':''}${p.stav!=='držím'?' '+badgeStav(p.stav):''}`, v:p=>p.nazov.toLowerCase(), s:p=>p.nazov+' '+p.ik+' '+(p.tema||'')},
+      {l:'Téma', f:p=>`<span class="mini">${esc(p.tema||'')}</span>`, v:p=>p.tema},
+      ...(ST ? [{l:'Váha', n:1, tip:'podiel na hodnote portfólia', f:p=>p.vaha!=null?fNum(1).format(p.vaha*100)+' %':dash, v:p=>p.vaha}] : []),
+      {l:'Kusov', n:1, f:p=>p.stav!=='držím'?dash:ks(p.zostava_ks,p.ks_odhad), v:p=>p.zostava_ks},
+      {l:'Nákupná hodnota', n:1, tip:'nákupná hodnota kusov, ktoré držíš (FIFO)', f:p=>p.stav==='držím'?money(p.zostava_naklad):dash, v:p=>p.zostava_naklad},
+      ...(ST ? [{l:'Hodnota teraz', n:1, tip:'aktuálna hodnota podľa T212', f:p=>p.hodnota!=null?money(p.hodnota):dash, v:p=>p.hodnota},
+                {l:'Nerealizovaný zisk', n:1, tip:'hodnota teraz − nákupná hodnota', f:p=>p.nerealizovany!=null?money(p.nerealizovany,true)+nerPct(p):dash, v:p=>p.nerealizovany},
+                {l:'Cena teraz', n:1, tip:'v mene akcie', f:p=>p.teraz_cena!=null?`${fNum(2).format(p.teraz_cena)} <span class="mut">${esc(p.teraz_mena||'')}</span>`:dash, v:p=>p.teraz_cena}] : []),
+      {l:'Predané', n:1, f:p=>moneyOr(p.predane), v:p=>p.predane},
+      {l:'Zisk z predajov', n:1, f:p=>!p.n_predajov?dash:(!p.n_zisk?'<span class="approx" title="chýba nákup">?</span>':money(p.zisk,true)), v:p=>p.n_zisk?p.zisk:null},
+      {l:'Dividendy', n:1, f:p=>moneyOr(p.dividendy), v:p=>p.dividendy},
+      {l:'Držané', n:1, tip:'držím: od najstaršieho držaného kusu · predané: od prvého nákupu po posledný predaj', f:p=>dur(p.dni), v:p=>p.dni},
+      {l:'Nad 1 rok', f:p=>p.stav!=='držím'||p.podiel_nad_rok==null?'':(p.podiel_nad_rok>0.999?badgeRok(true):p.podiel_nad_rok<0.001?badgeRok(false)+` <span class="mini">od ${datT(p.najblizsi_rok)}</span>`:`<span class="b warn"><i></i>${Math.round(p.podiel_nad_rok*100)} %</span>`), v:p=>p.podiel_nad_rok},
+    ],
+    detail: p => {
+      const tx = D.transakcie.filter(x=>x.ik===p.ik && x.broker===p.broker);
+      const lots = D.nakupy.filter(n=>n.ik===p.ik && n.broker===p.broker && n.stav!=='predané');
+      return (lots.length?`<h4>Kusy, ktoré držíš</h4><div class="dtl"><div class="tw"><table><thead><tr><th>Kúpené</th><th class="n">Kusov</th><th class="n">Nákupná hodnota</th><th class="n">Držím</th><th>Nad 1 rok</th></tr></thead><tbody>${lots.map(n=>`<tr><td>${dat(n.datum,n.presnost)}</td><td class="n">${n.zostava!=null?ks(n.zostava,n.pocet_odhad):'?'}</td><td class="n">${money(n.zostava_naklad)}</td><td class="n">${dur(n.dni)}</td><td>${n.nad_rok?badgeRok(true):badgeRok(false)+` <span class="mini">od ${datT(n.rok_od)}</span>`}</td></tr>`).join('')}</tbody></table></div></div><br>`:'')
+        + `<h4>Všetky pohyby</h4>` + txMini(tx) + (p.ik && !p.ik.startsWith('n:') ? `<p class="mini">ISIN ${esc(p.ik)} · téma ${esc(p.tema||'')}</p>` : '');
+    },
+  });
+  const prekresli = ()=>{ t.render(); sumar(D.pozicie.filter(vyhovuje)); };
+  const selT = el.querySelector('#p-tema'), selZ = el.querySelector('#p-zisk'), selR = el.querySelector('#p-rok');
+  selT.value = F.tema; selZ.value = F.zisk; selR.value = F.rok;
+  selT.onchange = ()=>{ F.tema = selT.value; prekresli(); };
+  selZ.onchange = ()=>{ F.zisk = selZ.value; prekresli(); };
+  selR.onchange = ()=>{ F.rok = selR.value; prekresli(); };
+  chips(el.querySelector('#p-f'), [['držím','Držím'],['predané','Predané'],['vsetko','Všetko']], F.stav, v=>{ F.stav=v; prekresli(); });
+  el.querySelector('#p-reset').onclick = ()=>{ Object.assign(F,{stav:'držím',tema:'',zisk:'',rok:''}); rendered.akcie=false; el.innerHTML=''; showTab('akcie'); };
+  sumar(D.pozicie.filter(vyhovuje));
+};
+
+/* ================= NÁKUPY ================= */
+RENDER.nakupy = el => {
+  el.innerHTML = `<h2>Všetky nákupy</h2><p class="desc">Každý nákup zvlášť: kedy, za koľko, koľko kusov, či ho ešte držíš a od kedy bude nad 1 rok.</p>
+    <div class="toolbar"><input type="search" placeholder="Hľadať akciu…" id="n-s"><div id="n-y"></div><div id="n-f"></div><span class="count" id="n-c"></span></div><div id="n-t"></div>`;
+  let yr='', f='';
+  const t = makeTable(el.querySelector('#n-t'), {
+    rows: D.nakupy.slice().reverse(), search: el.querySelector('#n-s'), counter: el.querySelector('#n-c'),
+    filter: n => (!yr || n.datum.startsWith(yr)) && (!f || (f==='drzim' ? n.stav!=='predané' : n.stav==='predané')),
+    cols: [
+      {l:'Dátum', f:n=>dat(n.datum,n.presnost), v:n=>n.datum},
+      {l:'Akcia', f:n=>`${nazov(n)}${n.typ==='darcek'?'<span class="tag">zadarmo</span>':''}${n.typ==='korpakcia'?'<span class="tag">korp. akcia</span>':''}${Math.abs(n.faktor-1)>1e-9?'<span class="tag" title="po splite sa počet kusov zmenil">split</span>':''}`, v:n=>n.nazov.toLowerCase(), s:n=>n.nazov},
+      {l:'Kusov', n:1, f:n=>ks(n.pocet,n.pocet_odhad), v:n=>n.pocet},
+      {l:'Suma', n:1, f:n=>money(n.suma), v:n=>n.suma},
+      {l:'Cena / ks', n:1, f:n=>n.cena_ks?money(n.cena_ks):dash, v:n=>n.cena_ks},
+      {l:'Stav', f:n=>badgeStav(n.stav), v:n=>n.stav},
+      {l:'Držané', n:1, tip:'do dnes, alebo do predaja', f:n=>dur(n.dni), v:n=>n.dni},
+      {l:'Nad 1 rok', f:n=>n.nad_rok?badgeRok(true):(n.stav==='predané'?badgeRok(false):`${badgeRok(false)} <span class="mini">od ${datT(n.rok_od)}</span>`), v:n=>n.nad_rok?1:0},
+      {l:'Poznámka', w:1, f:n=>cleanNote(n.poznamka)},
+    ],
+    foot: r => `<tr><td colspan="3">Spolu (${r.length})</td><td class="n">${money(sumBy(r,n=>n.suma))}</td><td colspan="5"></td></tr>`,
+  });
+  chips(el.querySelector('#n-y'), yearChipsFor(allYears), '', v=>{ yr=v; t.render(); });
+  chips(el.querySelector('#n-f'), [['','Všetky'],['drzim','Držím'],['pred','Predané']], '', v=>{ f=v; t.render(); });
+};
+
+/* ================= PREDAJE ================= */
+RENDER.predaje = el => {
+  const P = D.predaje;
+  el.innerHTML = `<h2>Všetky predaje</h2><p class="desc">Každý predaj s nákupnou cenou podľa FIFO, ziskom a dobou držania. Kliknutím uvidíš, z ktorých nákupov sa predávalo. Pre porovnanie je uvedený aj výsledok, ktorý ukazuje T212 (počíta priemernou cenou).</p>
+    <div class="toolbar"><input type="search" placeholder="Hľadať akciu…" id="r-s"><div id="r-y"></div><span class="count" id="r-c"></span></div><div id="r-t"></div>`;
+  let yr='';
+  const t = makeTable(el.querySelector('#r-t'), {
+    rows: P.slice().reverse(), search: el.querySelector('#r-s'), counter: el.querySelector('#r-c'), id:p=>p.datum+p.ik+p.trzba+p.pocet,
+    filter: p => !yr || p.datum.startsWith(yr),
+    cols: [
+      {l:'Predané', f:p=>dat(p.datum,p.presnost), v:p=>p.datum},
+      {l:'Akcia', f:p=>nazov(p), v:p=>p.nazov.toLowerCase(), s:p=>p.nazov},
+      {l:'Kusov', n:1, f:p=>ks(p.pocet,p.pocet_odhad), v:p=>p.pocet},
+      {l:'Tržba', n:1, f:p=>money(p.trzba), v:p=>p.trzba},
+      {l:'Nákupná cena', n:1, f:p=>p.naklady!=null?money(p.naklady):`<span class="approx" title="${esc(p.zisk_dovod)}">?</span>`, v:p=>p.naklady},
+      {l:'Zisk / strata', n:1, f:p=>p.zisk!=null?money(p.zisk,true):`<span class="approx" title="${esc(p.zisk_dovod)}">?</span>`, v:p=>p.zisk},
+      {l:'%', n:1, f:p=>p.zisk_pct!=null?`<span class="${p.zisk_pct>=0?'pos':'neg'}">${pct(p.zisk_pct)}</span>`:'', v:p=>p.zisk_pct},
+      {l:'Kúpené', f:p=>dat(p.drzane_od), v:p=>p.drzane_od},
+      {l:'Držané', n:1, f:p=>p.dni_min==null?dash:(p.dni_min===p.dni_max?dur(p.dni_max):`${dur(p.dni_min)} – ${dur(p.dni_max)}`), v:p=>p.dni_max},
+      {l:'Nad 1 rok', f:p=>badgeRok(p.nad_rok), v:p=>p.nad_rok},
+      {l:'T212', n:1, tip:'výsledok podľa T212 (priemerná cena)', f:p=>p.t212_vysledok!=null?money(p.t212_vysledok,true):'', v:p=>p.t212_vysledok},
+      {l:'Pozn.', w:1, f:p=>esc([p.zisk_dovod, p.poznamka].filter(Boolean).join('; '))},
+    ],
+    detail: p => p.loty.length ? `<h4>Z ktorých nákupov sa predávalo (FIFO)</h4><div class="dtl"><div class="tw"><table><thead><tr><th>Kúpené</th><th class="n">Kusov</th><th class="n">Nákupná cena</th><th class="n">Držané</th><th>Nad 1 rok</th></tr></thead><tbody>${p.loty.map(l=>`<tr><td>${dat(l.datum,l.presnost)}</td><td class="n">${ks(l.ks)}</td><td class="n">${money(l.naklad)}</td><td class="n">${dur(l.dni)}</td><td>${badgeRok(l.nad_rok)}</td></tr>`).join('')}</tbody></table></div></div>` : '<span class="mut">Nákup tejto akcie nie je v dátach.</span>',
+    foot: r => `<tr><td colspan="3">Spolu (${r.length})</td><td class="n">${money(sumBy(r,p=>p.trzba))}</td><td class="n">${money(sumBy(r,p=>p.zisk!=null?p.naklady:0))}</td><td class="n">${money(sumBy(r,p=>p.zisk),true)}</td><td colspan="4"></td><td class="n">${money(sumBy(r,p=>p.t212_vysledok),true)}</td><td></td></tr>`,
+  });
+  chips(el.querySelector('#r-y'), yearChipsFor([...new Set(P.map(p=>p.datum.slice(0,4)))].sort().reverse()), '', v=>{ yr=v; t.render(); });
+};
+
+/* ================= MESIACE ================= */
+RENDER.mesiace = el => {
+  el.innerHTML = `<h2>Mesačný prehľad</h2><p class="desc">Vklady, výbery, nákupy, predaje a dividendy za každý mesiac. Kliknutím na mesiac uvidíš jeho pohyby.</p>
+    <div class="toolbar"><div id="m-y"></div><span class="count" id="m-c"></span></div><div id="m-t"></div>`;
+  let yr = '';
+  const t = makeTable(el.querySelector('#m-t'), {
+    rows: D.mesiace.slice().reverse(), counter: el.querySelector('#m-c'), id:m=>m.mesiac,
+    filter: m => !yr || m.mesiac.startsWith(yr), rowClass: m => m.zdroje.length ? '' : 'empty',
+    groupKey: m=>m.mesiac.slice(0,4),
+    groupRow: (g) => { const R = D.roky.find(r=>String(r.rok)===g) || {}; return `<tr class="yr"><td>Rok ${rokL(g)}</td><td class="n">${money(R.vklady)}</td><td class="n">${money(R.vybery)}</td><td class="n">${money(R.nakupy)}</td><td class="n">${money(R.predaje)}</td><td class="n">${money(R.dividendy)}</td><td class="n">${money(R.uroky)}</td></tr>`; },
+    cols: [
+      {l:'Mesiac', f:m=>`<b>${MES[+m.mesiac.slice(5)-1]}</b> ${m.mesiac.slice(0,4)}`, v:m=>m.mesiac},
+      {l:'Vklady', n:1, f:m=>moneyOr(m.vklady), v:m=>m.vklady},
+      {l:'Výbery', n:1, f:m=>moneyOr(m.vybery), v:m=>m.vybery},
+      {l:'Nákupy', n:1, f:m=>m.nakupy?`${money(m.nakupy)} <span class="mut">(${m.n_nakupov}×)</span>`:dash, v:m=>m.nakupy},
+      {l:'Predaje', n:1, f:m=>m.predaje?`${money(m.predaje)} <span class="mut">(${m.n_predajov}×)</span>`:dash, v:m=>m.predaje},
+      {l:'Dividendy', n:1, f:m=>moneyOr(m.dividendy), v:m=>m.dividendy},
+      {l:'Úroky', n:1, f:m=>moneyOr(m.uroky), v:m=>m.uroky},
+    ],
+    detail: m => txMini(D.transakcie.filter(x=>x.presnost!=='rok' && x.datum.slice(0,7)===m.mesiac && x.podtyp!=='lending')) + '<p class="mini">Úroky z požičiavania akcií (denné centy) sú v zozname vynechané.</p>',
+  });
+  chips(el.querySelector('#m-y'), yearChipsFor(allYears), '', v=>{ yr=v; t.render(); });
+};
+
+/* ================= VŠETKY POHYBY ================= */
+RENDER.pohyby = el => {
+  el.innerHTML = `<h2>Všetky pohyby</h2><p class="desc">Zlúčené zo všetkých exportov, bez duplikátov.</p>
+    <div class="toolbar"><input type="search" placeholder="Hľadať…" id="x-s"><div id="x-f"></div><div id="x-y"></div><span class="count" id="x-c"></span></div><div id="x-t"></div>`;
+  let typ='', yr='';
+  const t = makeTable(el.querySelector('#x-t'), {
+    rows: D.transakcie.slice().reverse(), search: el.querySelector('#x-s'), counter: el.querySelector('#x-c'),
+    filter: x => (!typ || x.typ===typ || (typ==='ostatne' && !['nakup','predaj','vklad','vyber','dividenda','urok'].includes(x.typ))) && (!yr || x.datum.startsWith(yr)),
+    cols: [
+      {l:'Dátum', f:x=>`${dat(x.datum,x.presnost)} <span class="mut">${esc(x.cas)}</span>`, v:x=>x.datum+x.cas},
+      {l:'Typ', f:x=>`${TYP[x.typ]||esc(x.typ)}${x.typ==='split'?` <span class="mut">(${x.podtyp==='open'?'nové':'staré'})</span>`:''}${x.podtyp==='lending'?' <span class="mut">(požičiavanie)</span>':''}`, v:x=>x.typ, s:x=>TYP[x.typ]},
+      {l:'Akcia', f:x=>esc(x.nazov||'—'), v:x=>x.nazov, s:x=>x.nazov+' '+x.isin+' '+x.kod},
+      {l:'Kusov', n:1, f:x=>x.pocet!=null?ks(x.pocet):'', v:x=>x.pocet},
+      {l:'Suma', n:1, f:x=>money(x.suma), v:x=>x.suma},
+      {l:'Daň', n:1, f:x=>x.dan?money(x.dan):'', v:x=>x.dan},
+      {l:'Poznámka', w:1, f:x=>cleanNote(x.poznamka), s:x=>x.poznamka},
+    ]});
+  chips(el.querySelector('#x-f'), [['','Všetko'],['nakup','Nákupy'],['predaj','Predaje'],['vklad','Vklady'],['vyber','Výbery'],['dividenda','Dividendy'],['urok','Úroky'],['ostatne','Ostatné']], '', v=>{ typ=v; t.render(); });
+  chips(el.querySelector('#x-y'), yearChipsFor(allYears), '', v=>{ yr=v; t.render(); });
+};
+
+/* ================= INFO ================= */
+RENDER.info = el => {
+  el.innerHTML = `<h2>Info</h2><p class="desc">Odkiaľ sú čísla, čo si treba všimnúť a ako prehľad aktualizovať.</p>
+    <div class="card"><h3>Upozornenia</h3><ul class="list warns">${D.upozornenia.length ? D.upozornenia.map(([lvl,txt])=>`<li>${lvl==='pozor'?'<span class="b warn"><i></i>pozor</span>':'<span class="b neu"><i></i>info</span>'}<span>${esc(txt)}</span></li>`).join('') : '<li class="mut">Bez upozornení.</li>'}</ul></div>
+    <div class="card mt"><h3>Zdroje dát</h3><div id="i-z"></div></div>
+    <div class="card mt howto"><h3>Ako aktualizovať</h3>
+      <ol>
+        <li><b>Automaticky:</b> do súboru <code>vstupy/t212_kluc.txt</code> zapíš API kľúč z T212 (Nastavenia → API (Beta), povoľ len čítanie). Potom už stačí dvojklik na <code>AKTUALIZUJ.bat</code> – nové dáta si stiahne sám.</li>
+        <li><b>Ručne:</b> v Trading 212 <i>Menu → História → Exportovať</i>, zaškrtni všetko, vyber obdobie (napr. od 1. 1. tohto roka po dnes) a CSV daj do priečinka <code>vstupy</code>. Ak máš za rovnaké obdobie starší aj novší export, použije sa novší.</li>
+        <li>Dvojklik na <code>AKTUALIZUJ.bat</code>. Stiahne nové dáta, prepočíta HTML aj Excel a otvorí panel, v ktorom funguje tlačidlo <b>⟳ Obnoviť dáta</b>.</li>
+        <li><b>Pre kamaráta:</b> pošli mu <code>portfolio_pre_kamosa.zip</code> (program bez tvojich dát). Alebo mu vytvor priečinok <code>vstupy/Meno</code> – jeho prehľad bude vo <code>vystup/Meno</code>.</li>
+      </ol>
+      <p class="mini"><b>Ako počítam:</b> predaje sa párujú s nákupmi metódou FIFO (najskôr najstaršie kusy). „Nad 1 rok“ = predaj je viac ako rok po dátume nákupu daného kusu. Splity a konsolidácie sa prepočítajú (aj keď v exporte chýbajú – pomer sa dopočíta z výsledku T212). Časy z exportu (UTC) sú prevedené na stredoeurópsky čas. Bonusy od T212 (akcie zadarmo) nie sú rátané ako tvoje vklady. Nie je to daňové poradenstvo.</p>
+    </div>`;
+  makeTable(el.querySelector('#i-z'), { rows: META.zdroje, cols: [
+    {l:'Súbor', f:z=>`<code>${esc(z.subor)}</code>`, v:z=>z.subor}, {l:'Druh', f:z=>esc(z.druh), v:z=>z.druh},
+    {l:'Od', f:z=>dat(z.od), v:z=>z.od}, {l:'Do', f:z=>dat(z.do), v:z=>z.do},
+    {l:'Záznamov', n:1, f:z=>z.pocet, v:z=>z.pocet}, {l:'Poznámka', f:z=>esc(z.poznamka)}]});
+};
+
+/* ================= ANALÝZY ================= */
+const SKILLY = [
+  ['/aktualizuj', 'Stiahne najnovšie dáta z T212, prepočíta prehľad a povie, čo sa zmenilo od minula (hodnota, nové pohyby, čakajúce príkazy).'],
+  ['/analyza', 'Opýta sa, čo chceš analyzovať (čo kúpiť, celé portfólio, konkrétnu akciu…), a odporučí akcie – odporúčané sú vždy prvé, s tým, koľko kúpiť a prečo by mali rásť. Pamätá si, čo máš rád.'],
+  ['/padle-anjely', 'Aktuálne akcie po prepade 40–80 %, ktoré sa už otáčajú a môžu sa vrátiť hore o +100–200 % za 2–4 roky.'],
+  ['/rakety', 'Riskantné akcie, ktoré by v najlepšom prípade mohli urobiť +300 % za 2 roky – s úprimnou šancou a malou veľkosťou (1–1,5 %).'],
+  ['/nakup ONON 95 €', 'Nákup cez API – vždy najprv náhľad a otázka, či naozaj odoslať.'],
+  ['/predaj target všetko', 'Predaj cez API – upozorní aj na 1-ročný test (dane).'],
+  ['/prikazy', 'Čakajúce príkazy a ich zrušenie.'],
+];
+const AGENTI = [
+  ['skener-prilezitosti', 'Prehľadá trh podľa zadania a vráti zoznam 15–30 kandidátov s číslami a zdrojmi (nevyberá, čo kúpiť).', 'Použi agenta skener-prilezitosti a nájdi polovodičové akcie po prepade nad 50 %.'],
+  ['investicny-analytik', 'Hĺbkový rozbor JEDNEJ akcie: 8 pilierov, tri scenáre s pravdepodobnosťami, hotová karta.', 'Použi agenta investicny-analytik na On Holding (ONON), horizont 3 roky.'],
+  ['investicny-oponent', 'Red team – snaží sa „zabiť“ investičnú tézu a nájsť, čo analýza prehliadla.', 'Použi agenta investicny-oponent na tézu SoFi z poslednej analýzy.'],
+];
+const kopirovatBtn = txt => `<button class="copy" type="button" data-copy="${esc(txt)}" title="Skopírovať do schránky">kopírovať</button>`;
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-copy]'); if(!b) return;
+  const txt = b.dataset.copy;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>{ b.textContent='skopírované'; setTimeout(()=>b.textContent='kopírovať',1500); }).catch(()=>{ prompt('Skopíruj príkaz:', txt); });
+});
+
+RENDER.analyzy = el => {
+  const A = D.analyzy || [];
+  el.innerHTML = `<h2>Analýzy</h2>
+    <p class="desc">Všetky investičné analýzy, najnovšie hore. Otvoria sa v novej karte. Novú analýzu spravíš v Claude (VS Code) príkazom nižšie.</p>
+    <div class="rep-cards">${A.length ? A.map(a=>`<a class="rep-card" href="${esc(a.cesta)}" target="_blank" rel="noopener"><div class="d">${a.datum?datT(a.datum):''}</div><div class="t">${esc(a.nazov)}</div><div class="p">${esc(a.popis)}</div></a>`).join('') : '<p class="mut">Zatiaľ žiadne analýzy – spusti /analyza.</p>'}</div>
+    <div class="grid two mt">
+      <div class="card"><h3>Spraviť novú analýzu</h3><ul class="list">
+        ${SKILLY.slice(0,4).map(([c,d])=>`<li style="display:block"><span class="cmd">${esc(c)}</span>${kopirovatBtn(c)}<div class="mini" style="margin-top:3px">${esc(d)}</div></li>`).join('')}
+      </ul></div>
+      <div class="card"><h3>Agenti na analýzy</h3><p class="desc">Agentov púšťa Claude v rámci analýzy (keď mu to dovolíš), alebo ich zavoláš priamo vetou v chate.</p><ul class="list">
+        ${AGENTI.map(([n,d,pr])=>`<li style="display:block"><b>${esc(n)}</b><div class="mini">${esc(d)}</div><div class="mini" style="margin-top:3px">napr.: <i>„${esc(pr)}“</i>${kopirovatBtn(pr)}</div></li>`).join('')}
+      </ul></div>
+    </div>
+    <p class="mini mt">Analýzy sú výskum, nie investičné poradenstvo. Claude sám nič nekúpi – obchod zadáš cez /nakup a ešte ho potvrdíš.</p>`;
+};
+
+/* ================= POMOC ================= */
+RENDER.pomoc = el => {
+  const zalozky = [
+    ['Prehľad', 'Hodnota portfólia, zmena od minula, rozloženie podľa tém, najväčšie zisky a straty, ročný prehľad, grafy.'],
+    ['Akcie', 'Všetky akcie s filtrami (téma, zisk/strata, 1-ročný test) a súčtom vybraných. Klik na riadok = detail.'],
+    ['Predané do 1 roka', 'Krátkodobé predaje po rokoch – podklad k daniam (1-ročný test).'],
+    ['Dividendy', 'Dividendy po rokoch (čisté, daň, hrubé), po mesiacoch a podľa akcií.'],
+    ['Nákupy / Predaje', 'Každý nákup a predaj zvlášť, FIFO zisk, doba držania, výsledok podľa T212.'],
+    ['Mesiace', 'Vklady, výbery, nákupy, predaje a dividendy za každý mesiac.'],
+    ['Všetky pohyby', 'Kompletná história z exportov s filtrom a hľadaním.'],
+    ['Analýzy', 'Uložené analýzy (čo kúpiť, padlí anjeli, rakety) a agenti.'],
+    ['Info', 'Upozornenia na dáta a zdroje (ktoré exporty sa použili).'],
+  ];
+  el.innerHTML = `<h2>Pomoc a skilly</h2>
+    <p class="desc">Čo na tejto stránke nájdeš, ako ju obnoviť a čo môžeš zadať Claudovi.</p>
+    <div class="help-grid">
+      <div class="card"><h3>Ako obnoviť dáta</h3><ol class="howto" style="margin:0;padding-left:20px">
+        <li><b>Dvojklik na <code>AKTUALIZUJ.bat</code></b> – stiahne najnovšie exporty z T212 (aj rozpracovaný rok 2026), aktuálne pozície a ceny, prepočíta všetko a otvorí tento panel.</li>
+        <li>Kým je otvorené okno panelu, funguje tlačidlo <b>⟳ Obnoviť dáta</b> hore – stiahne nové dáta bez ďalšieho klikania.</li>
+        <li>V Claude môžeš napísať <span class="cmd">/aktualizuj</span> – urobí to isté a povie, čo sa zmenilo.</li>
+      </ol><p class="mini">${PANEL?'Teraz je panel spustený – tlačidlo obnovy funguje.':'Teraz je stránka otvorená ako súbor – tlačidlo obnovy len znova načíta súbor. Na sťahovanie spusti AKTUALIZUJ.bat.'}</p></div>
+      <div class="card"><h3>Záložky</h3><ul class="list">${zalozky.map(([z,d])=>`<li style="display:block"><b>${esc(z)}</b><div class="mini">${esc(d)}</div></li>`).join('')}</ul></div>
+    </div>
+    <div class="card mt"><h3>Príkazy pre Claude (skilly)</h3><p class="desc">Píšu sa do chatu Claude vo VS Code (priečinok 03_portfolia). Po pridaní nového skillu treba panel Claude reštartovať.</p>
+      <div class="tw"><table><thead><tr><th>Príkaz</th><th>Čo spraví</th></tr></thead><tbody>
+      ${SKILLY.map(([c,d])=>`<tr><td><span class="cmd">${esc(c)}</span>${kopirovatBtn(c)}</td><td style="white-space:normal">${esc(d)}</td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="card mt"><h3>Agenti</h3><div class="tw"><table><thead><tr><th>Agent</th><th>Na čo je</th><th>Ako ho zavolať</th></tr></thead><tbody>
+      ${AGENTI.map(([n,d,pr])=>`<tr><td><b>${esc(n)}</b></td><td style="white-space:normal">${esc(d)}</td><td style="white-space:normal"><i>„${esc(pr)}“</i>${kopirovatBtn(pr)}</td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="card mt"><h3>Kde je čo (priečinky)</h3><ul class="list">
+      <li><span><code>vstupy\\</code></span><span class="r">exporty z T212 a API kľúč (nikomu neposielaj)</span></li>
+      <li><span><code>vystup\\</code></span><span class="r">tento prehľad (prehlad.html), Excel (prehlad.xlsx), história hodnoty</span></li>
+      <li><span><code>analyzy\\</code></span><span class="r">analýzy (HTML), profil investora, watchlist, denník rozhodnutí</span></li>
+      <li><span><code>obchody\\</code></span><span class="r">denník príkazov zadaných cez /nakup a /predaj</span></li>
+      <li><span><code>program\\</code></span><span class="r">program (netreba meniť); témy akcií v <code>program\\temy.csv</code></span></li>
+    </ul></div>`;
+};
+
+/* ---------- obnovenie dát (cez panel) ---------- */
+(()=>{
+  const btn = document.getElementById('obnov'), info = document.getElementById('obnov-stav');
+  if(!PANEL) btn.title = 'Prehľad je otvorený ako súbor – na stiahnutie nových dát spusti AKTUALIZUJ.bat (panel)';
+  btn.onclick = async ()=>{
+    if(!PANEL){
+      info.innerHTML = 'Otvorené ako súbor – nové dáta stiahne <b>AKTUALIZUJ.bat</b>. Načítavam súbor znova…';
+      setTimeout(()=>location.reload(), 2500); return;
+    }
+    btn.disabled = true; info.textContent = 'Sťahujem nové dáta z T212…';
+    try{
+      const r = await fetch('/api/obnov', {method:'POST', headers:{'X-Panel-Token': PANEL.token}});
+      const j = await r.json(); if(!j.ok) throw new Error(j.chyba || 'neznáma chyba');
+      const sleduj = async ()=>{
+        const s = await (await fetch('/api/stav', {cache:'no-store'})).json();
+        if(s.bezi){ info.textContent = 'Prebieha… ' + String((s.log||[]).slice(-1)[0]||'').trim().slice(0,90); setTimeout(sleduj, 1500); return; }
+        if(s.chyba){ info.textContent = s.chyba; btn.disabled = false; return; }
+        info.textContent = 'Hotovo – načítavam nové dáta…'; location.reload();
+      };
+      setTimeout(sleduj, 1000);
+    }catch(e){ info.textContent = 'Obnovenie zlyhalo: ' + e.message; btn.disabled = false; }
+  };
+  if(PANEL) setInterval(async ()=>{
+    try{
+      const s = await (await fetch('/api/stav', {cache:'no-store'})).json();
+      if(!s.bezi && s.verzia > PANEL.verzia) info.innerHTML = 'Sú nové dáta – <a href="#" id="nacitaj">načítať</a>';
+      const a = document.getElementById('nacitaj'); if(a) a.onclick = ev=>{ ev.preventDefault(); location.reload(); };
+    }catch(e){}
+  }, 60000);
+})();
+
+/* ---------- štart ---------- */
+let start = 'prehlad';
+try{ const h = location.hash.slice(1), s = localStorage.getItem('portfolio-tab'); if(h && RENDER[h]) start = h; else if(s && RENDER[s]) start = s; }catch(e){}
+showTab(start);
+</script>
+</body>
+</html>

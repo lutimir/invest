@@ -1,0 +1,103 @@
+nazov;tema
+# Zaradenie akcií do tém (vlastné, nie oficiálny sektor). Používa ho prehľad – rozloženie a filter podľa témy.
+# Akcia, ktorá tu nie je, sa zobrazí ako „Ostatné“. Pokojne dopĺňaj/upravuj.
+Coinbase;Krypto
+Strategy;Krypto
+Galaxy Digital;Krypto
+SoFi Technologies;Fintech a platby
+Block;Fintech a platby
+Adyen;Fintech a platby
+Upstart;Fintech a platby
+Lemonade;Fintech a platby
+Worldline;Fintech a platby
+Franklin Templeton;Fintech a platby
+JPMorgan Chase & Co;Fintech a platby
+AGNC Investment;Fintech a platby
+Main Street Capital;Fintech a platby
+Trade Desk;Softvér a reklama
+SentinelOne;Softvér a reklama
+ServiceNow;Softvér a reklama
+Oracle;Softvér a reklama
+UiPath;Softvér a reklama
+Palantir;Softvér a reklama
+Cloudflare;Softvér a reklama
+Crowdstrike;Softvér a reklama
+Datadog;Softvér a reklama
+Salesforce;Softvér a reklama
+Intuit;Softvér a reklama
+Microsoft;Softvér a reklama
+Samsara;Softvér a reklama
+Duolingo;Softvér a reklama
+SAP;Softvér a reklama
+Temenos;Softvér a reklama
+C3.ai;Softvér a reklama
+Capgemini;Softvér a reklama
+Sopra Steria;Softvér a reklama
+Cognizant Technology Solutions;Softvér a reklama
+Accenture;Softvér a reklama
+IBM;Softvér a reklama
+CoStar;Softvér a reklama
+Advanced Micro Devices;Polovodiče a hardvér
+Intel;Polovodiče a hardvér
+Samsung Electronics;Polovodiče a hardvér
+Broadcom;Polovodiče a hardvér
+Nvidia;Polovodiče a hardvér
+Arista Networks;Polovodiče a hardvér
+Super Micro Computer;Polovodiče a hardvér
+Texas Instruments;Polovodiče a hardvér
+NXP Semiconductors;Polovodiče a hardvér
+STMicroelectronics;Polovodiče a hardvér
+Infineon Technologies;Polovodiče a hardvér
+VanEck Semiconductor (Acc);Polovodiče a hardvér
+Symbotic;Polovodiče a hardvér
+TSMC;Polovodiče a hardvér
+Taiwan Semiconductor Manufacturing;Polovodiče a hardvér
+ASML Holding;Polovodiče a hardvér
+ASML;Polovodiče a hardvér
+Meta Platforms;Internet a médiá
+Alphabet (Class C);Internet a médiá
+Alphabet (Class A);Internet a médiá
+Netflix;Internet a médiá
+Apple;Internet a médiá
+Tesla;Internet a médiá
+Amazon;Internet a médiá
+Intuitive Surgical;Zdravotníctvo
+CRISPR Therapeutics;Zdravotníctvo
+Bristol-Myers Squibb;Zdravotníctvo
+Johnson & Johnson;Zdravotníctvo
+AbbVie;Zdravotníctvo
+Recursion Pharmaceuticals;Zdravotníctvo
+Boston Scientific;Zdravotníctvo
+Ontrak;Zdravotníctvo
+UnitedHealth Group;Zdravotníctvo
+Novo Nordisk;Zdravotníctvo
+Nike;Spotrebiteľ
+On Holding;Spotrebiteľ
+LVMH Moet Hennessy Louis Vuitton;Spotrebiteľ
+Coca-Cola;Spotrebiteľ
+PepsiCo;Spotrebiteľ
+Procter & Gamble;Spotrebiteľ
+Target;Spotrebiteľ
+Pernod Ricard;Spotrebiteľ
+Estee Lauder;Spotrebiteľ
+McDonald's;Spotrebiteľ
+Petroleo Brasileiro;Energia a suroviny
+Chevron;Energia a suroviny
+ExxonMobil;Energia a suroviny
+Canadian Natural Resources;Energia a suroviny
+Nucor;Energia a suroviny
+NextEra Energy;Energia a suroviny
+Plug Power;Energia a suroviny
+QuantumScape;Energia a suroviny
+United Parcel Service;Priemysel a obrana
+Caterpillar;Priemysel a obrana
+RTX;Priemysel a obrana
+Lockheed Martin;Priemysel a obrana
+Thales;Priemysel a obrana
+Realty Income;Nehnuteľnosti (REIT)
+STAG Industrial;Nehnuteľnosti (REIT)
+Agree Realty;Nehnuteľnosti (REIT)
+iShares NASDAQ 100 (Acc);Široké ETF
+Vanguard S&P 500 (Acc);Široké ETF
+On;Spotrebiteľ
+Sandisk;Polovodiče a hardvér

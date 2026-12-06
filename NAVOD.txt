@@ -1,0 +1,98 @@
+PORTFÓLIO – prehľad investícií z Trading 212
+=============================================
+
+Čo to robí
+  Z tvojich dát z Trading 212 spraví prehľad v prehliadači (HTML) aj v Exceli:
+  - ročný prehľad (vklady, výbery, nákupy, predaje, zisk z predajov),
+  - akcie predané skôr ako po 1 roku – po rokoch, koľko a s akým ziskom/stratou,
+  - dividendy po rokoch (čisté, zrazená daň, hrubé) a podľa akcií,
+  - akcie, ktoré držíš (od kedy, za koľko, či sú už nad 1 rok), všetky nákupy a predaje.
+
+Čo je v priečinku
+  AKTUALIZUJ.bat   <- toto spúšťaš (dvojklik)
+  NAVOD.txt        <- tento návod
+  program\         <- program, nemeň
+  vstupy\          <- sem idú tvoje dáta z T212 (CSV alebo API kľúč)
+  vystup\          <- tu nájdeš výsledok: prehlad.html a prehlad.xlsx
+
+Prvé spustenie
+  1. Nainštaluj Python: https://www.python.org/downloads/
+     (pri inštalácii zaškrtni "Add python.exe to PATH").
+  2. Daj dáta do priečinka "vstupy" – vyber si JEDEN spôsob:
+
+     A) Automaticky cez API kľúč (odporúčané)
+        - T212 appka -> Nastavenia -> API (Beta) -> Vygenerovať kľúč.
+        - ZAPNI len: Account data, History, History - Dividends, History - Orders,
+          History - Transactions, Portfolio.
+        - VYPNI: Orders - Execute, Orders - Read, Pies - Read, Pies - Write, Metadata.
+          (Program nič nekupuje ani nepredáva. Kľúč so zapnutým Orders - Execute by to vedel.)
+        - Otvor vstupy\t212_kluc.txt a vyplň:  kluc=...  a  secret=...
+          (ak súbor ešte nie je, vytvorí sa pri prvom spustení AKTUALIZUJ.bat)
+        - Prvé stiahnutie celej histórie trvá asi 1–2 minúty na každý rok (limity T212).
+        - S kľúčom prehľad ukáže aj aktuálnu hodnotu akcií a nerealizovaný zisk.
+
+     B) Ručne cez CSV
+        - T212: Menu -> História -> Exportovať (ikona), zaškrtni všetko,
+          exportuj po rokoch (2022, 2023, … a tento rok po dnes).
+        - Stiahnuté CSV daj do priečinka "vstupy".
+
+  3. Dvojklik na AKTUALIZUJ.bat. Stiahne nové dáta, prepočíta všetko a otvorí PANEL
+     v prehliadači (http://127.0.0.1:8212). Excel je vo vystup\prehlad.xlsx.
+     Čierne okno nechaj otvorené, kým panel používaš – zavretím okna sa panel vypne.
+
+Panel (hlavná stránka)
+  - Hore je tlačidlo "⟳ Obnoviť dáta" – stiahne najnovšie dáta z T212 (aj rozpracovaný
+    rok) a prepočíta stránku. Funguje, kým je otvorené okno AKTUALIZUJ.bat.
+  - Záložky: Prehľad (hodnota, zmena od minula, témy, zisky/straty), Akcie (filter podľa
+    témy, zisku/straty, 1-ročného testu), Predané do 1 roka, Dividendy, Nákupy, Predaje,
+    Mesiace, Všetky pohyby, Analýzy, Pomoc a skilly, Info.
+  - Témy akcií (softvér, krypto, fintech…) sú v program\temy.csv – môžeš ich upraviť.
+  - Súbor vystup\prehlad.html sa dá otvoriť aj samostatne (bez obnovovania).
+
+Aktualizácia
+  A) s kľúčom: dvojklik na AKTUALIZUJ.bat (alebo tlačidlo Obnoviť dáta v otvorenom paneli).
+  B) bez kľúča: stiahni nový export (napr. od 1. 1. tohto roka po dnes), daj ho do "vstupy"
+     a dvojklik na AKTUALIZUJ.bat. Starý export môže ostať – použije sa novší.
+
+Viac ľudí v jednom priečinku
+  Vytvor vo "vstupy" podpriečinok s menom, napr. vstupy\Peter, a daj tam Petrove CSV
+  (alebo jeho vlastný t212_kluc.txt). Jeho prehľad bude vo vystup\Peter.
+
+Príkazy pre Claude (skilly) – ak máš Claude Code a priečinok .claude z projektu
+  Otvor priečinok vo VS Code s Claude Code a napíš do chatu príkaz. Po pridaní nových
+  skillov treba panel Claude reštartovať (alebo otvoriť novú konverzáciu).
+
+  start            Prvé nastavenie: skontroluje Python, povie, kde vytvoriť API kľúč a kam ho
+                   vložiť, stiahne dáta a ukáže všetky príkazy.
+  /aktualizuj      Stiahne najnovšie dáta z T212, prepočíta prehľad a povie, čo sa
+                   zmenilo od minula (hodnota, nové pohyby, čakajúce príkazy).
+  /analyza         Najprv sa opýta, čo chceš analyzovať (čo kúpiť, celé portfólio,
+                   konkrétnu akciu…), potom odporučí akcie. ODPORÚČANÉ AKCIE sú vždy
+                   PRVÉ – s tým, koľko kúpiť a PREČO by mali rásť. Report uloží do
+                   analyzy\reporty\ (HTML), prehľad všetkých je v analyzy\index.html.
+                   Pamätá si, čo máš rád (analyzy\profil_investora.md).
+  /padle-anjely    Aktuálne akcie po prepade 40–80 %, ktoré sa už začínajú otáčať a môžu
+                   sa vrátiť hore o +100–200 % za 2–4 roky. Najprv odporúčané, s dôvodmi.
+  /rakety          Riskantné akcie, ktoré by v najlepšom prípade mohli urobiť +300 % za
+                   2 roky – s úprimnou šancou a odporúčanou malou veľkosťou (1–1,5 %).
+  /nakup           Nákup cez API, napr. "/nakup ONON 95 €". Vždy najprv náhľad a otázka,
+                   či naozaj odoslať. Potrebuje kľúč so zapnutým Orders - Execute.
+  /predaj          Predaj cez API, napr. "/predaj target všetko". Upozorní aj na 1-ročný test.
+  /prikazy         Čakajúce príkazy a ich zrušenie.
+
+  Agent "skener-prilezitosti" hľadá kandidátov na trhu (zoznam 15–30 akcií s číslami).
+  Používajú ho skilly /analyza, /padle-anjely a /rakety, keď im to dovolíš. Zavolať ho môžeš
+  aj priamo – napíš napr.: "Použi agenta skener-prilezitosti a nájdi polovodičové akcie
+  po prepade nad 50 %."
+
+  Analýzy sú výskum, nie investičné poradenstvo. Claude sám nič nekúpi ani nepredá –
+  obchod zadáš ty cez /nakup alebo /predaj a ešte ho potvrdíš.
+
+Bezpečnosť
+  Súbor t212_kluc.txt nikomu neposielaj – kto má kľúč, vidí tvoj účet (a so zapnutým
+  Orders - Execute aj nakupuje a predáva).
+  Všetko beží len na tvojom počítači, dáta sa nikam neposielajú (kľúč ide len do Trading 212).
+
+Upozornenie
+  Výpočty sú orientačné (zisk metódou FIFO, 1-ročný test podľa dátumu nákupu).
+  Nie je to daňové poradenstvo.

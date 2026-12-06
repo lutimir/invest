@@ -1,0 +1,10 @@
+# API kľúč Trading 212 – ak ho vyplníš, program si dáta stiahne sám.
+# Kde ho vytvoríš: T212 appka -> Nastavenia -> API (Beta) -> Vygenerovať kľúč.
+# ZAPNI: Account data, History, History - Dividends, History - Orders, History - Transactions, Portfolio.
+# VYPNI: Orders - Execute, Orders - Read, Pies - Read, Pies - Write, Metadata.
+#   (Orders - Execute a Orders - Read zapni LEN ak chceš nakupovať cez /nakup a /predaj – vždy s potvrdením.)
+# Kľúč aj secret vlož sem za "=", ulož a zavri. NIKDY ich neposielaj do chatu ani nikomu inému.
+# Tento súbor je v .gitignore – na GitHub sa nedostane.
+kluc=
+secret=
+ucet=live

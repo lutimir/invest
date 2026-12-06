@@ -1,0 +1,15 @@
+# Osobné dáta – nikdy na GitHub
+vstupy/*
+!vstupy/SEM_DAJ_DATA.txt
+vystup/
+analyzy/
+obchody/
+testy/
+*.xlsx
+*.zip
+
+# Python / editor
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.vscode/

@@ -1,0 +1,4 @@
+Sem daj svoje dáta z Trading 212:
+- t212_kluc.txt s API kľúčom (vytvorí sa sám pri prvom spustení, alebo napíš Claude-ovi "start"),
+- alebo CSV exporty z T212 (História -> Exportovať).
+Celý priečinok je v .gitignore - tvoje dáta ani kľúč sa na GitHub nedostanú.

@@ -1,0 +1,18 @@
+nazov_v_datach;spravny_nazov;kategoria
+# Zjednotenie názvov: ak sa tá istá akcia volá v rôznych zdrojoch inak, dopíš riadok.
+# Veľké/malé písmená a medzery nevadia (TESLA = Tesla), to sa zlúči samo.
+# kategoria (nepovinné): akcia / ETF / krypto
+AMD;Advanced Micro Devices;
+SMSN;Samsung Electronics;
+TGT;Target;
+GOEV;Canoo;
+UXIN;Uxin;
+Franklin Resources;Franklin Templeton;
+QuantumSpace;QuantumScape;
+ADA;Cardano (ADA);krypto
+AMP;Amp (AMP);krypto
+JASMY;JasmyCoin (JASMY);krypto
+ANKR;Ankr (ANKR);krypto
+CELR;Celer Network (CELR);krypto
+FET;Fetch.ai (FET);krypto
+DOT;Polkadot (DOT);krypto
